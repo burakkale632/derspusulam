@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DersPusulam | Okul Yönetimi & Lise Eğitim Platformu</title>
+<style>
+:root{
+  --blue:#2563eb;
+  --blue2:#1d4ed8;
+  --navy:#172554;
+  --bg:#f3f6fc;
+  --white:#fff;
+  --text:#1e293b;
+  --muted:#64748b;
+  --border:#e2e8f0;
+  --green:#16a34a;
+  --red:#dc2626;
+  --purple:#7c3aed;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0}
+.hidden{display:none!important}
+
+/* GİRİŞ EKRANI */
+#login{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:linear-gradient(135deg,#dbeafe,#f8fafc,#e0e7ff);
+}
+.login-card{
+  width:100%;max-width:430px;background:var(--white);padding:36px;
+  border-radius:22px;box-shadow:0 18px 50px rgba(23,37,84,0.12);
+}
+.logo{text-align:center;font-size:30px;font-weight:900;color:var(--navy)}
+.subtitle{text-align:center;color:var(--muted);margin:8px 0 24px;font-size:14px}
+input,select,textarea{
+  width:100%;padding:12px;border:1px solid var(--border);
+  border-radius:10px;background:#fff;color:var(--text);outline:none;margin:6px 0 14px;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+label{font-size:13px;font-weight:bold;color:#334155}
+.btn{padding:11px 16px;border-radius:9px;background:var(--blue);color:#fff;font-weight:bold;transition:.15s}
+.btn:hover{background:var(--blue2)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-light{background:#eff6ff;color:var(--blue)}
+.btn-light:hover{background:#dbeafe}
+.btn-red{background:#fee2e2;color:var(--red)}
+.btn-red:hover{background:#fecaca}
+.btn-green{background:#dcfce7;color:var(--green)}
+.btn-purple{background:#ede9fe;color:var(--purple)}
+.full{width:100%}
+.demo-btns{display:flex;gap:8px;margin-top:12px}
+.demo-btns button{flex:1;padding:9px;font-size:12px}
+.login-note{text-align:center;color:var(--muted);font-size:12px;margin-top:18px;line-height:1.7}
+
+/* ANA UYGULAMA */
+#app{display:none}
+.topbar{
+  height:70px;background:var(--white);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;padding:0 24px;
+  position:sticky;top:0;z-index:20;
+}
+.top-logo{font-size:21px;font-weight:900;color:var(--navy);display:flex;align-items:center;gap:8px}
+.top-logo span{font-size:12px;background:#eff6ff;color:var(--blue);padding:4px 8px;border-radius:20px;font-weight:bold}
+.user-area{display:flex;align-items:center;gap:10px}
+.avatar{
+  width:38px;height:38px;border-radius:50%;background:#dbeafe;color:var(--navy);
+  display:grid;place-items:center;font-weight:bold;
+}
+.layout{display:flex;min-height:calc(100vh - 70px)}
+.sidebar{
+  width:250px;background:var(--white);border-right:1px solid var(--border);
+  padding:18px 12px;flex-shrink:0;
+}
+.nav-title{font-size:10px;color:#94a3b8;font-weight:bold;margin:16px 12px 6px;letter-spacing:1px}
+.sidebar button{
+  display:block;width:100%;text-align:left;padding:11px 12px;
+  background:transparent;color:#475569;border-radius:9px;margin:2px 0;font-size:14px;
+}
+.sidebar button:hover,.sidebar button.active{background:#eff6ff;color:var(--blue);font-weight:bold}
+main{flex:1;padding:26px;min-width:0}
+.page{display:none}
+.page.active{display:block}
+.page-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px;flex-wrap:wrap}
+.page-heading h1{font-size:24px;margin:0;color:var(--navy)}
+.page-heading p{color:var(--muted);font-size:13px;margin:4px 0 0}
+
+/* KARTLAR & PANELLER */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:20px}
+.card,.panel{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:20px}
+.card small{color:var(--muted);font-size:13px}
+.card strong{display:block;font-size:28px;margin-top:8px;color:var(--navy)}
+.card-icon{font-size:22px;display:block;margin-bottom:6px}
+.panel{margin-bottom:18px}
+.panel h3{margin-top:0;font-size:16px;color:var(--navy)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.lesson-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.form-grid .wide{grid-column:1/-1}
+
+.hero{
+  background:linear-gradient(120deg,#1e3a8a,#2563eb);padding:28px;border-radius:16px;
+  color:#fff;margin-bottom:20px;
+}
+.hero h2{margin:0 0 8px;font-size:26px}
+.hero p{margin:0 0 16px;opacity:.92}
+
+/* TABLOLAR & ETİKETLER */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th{text-align:left;background:#f8fafc;color:#475569;font-size:12px;padding:12px;border-bottom:1px solid var(--border)}
+td{padding:12px;border-bottom:1px solid var(--border);font-size:13px}
+.tag{display:inline-block;padding:5px 10px;border-radius:20px;background:#eff6ff;color:var(--blue);font-size:11px;font-weight:bold}
+.tag.green{background:#dcfce7;color:var(--green)}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.actions button{padding:7px 10px;font-size:12px;border-radius:7px}
+.list-item{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:13px;border:1px solid var(--border);border-radius:10px;margin:8px 0;background:#fff;
+}
+.list-item small{display:block;color:var(--muted);margin-top:4px}
+.empty{color:var(--muted);padding:18px;text-align:center;font-size:13px}
+.notice{padding:14px;background:#eff6ff;border-left:4px solid var(--blue);border-radius:8px;margin:10px 0}
+.progress{height:10px;background:#e2e8f0;border-radius:10px;overflow:hidden;margin:8px 0}
+.progress div{height:100%;background:var(--blue);transition:width .3s}
+
+/* SINIF SEKMELERİ */
+.grade-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.grade-tab{padding:10px 18px;border-radius:10px;background:#e2e8f0;color:#334155;font-weight:bold}
+.grade-tab.active{background:var(--navy);color:#fff}
+
+/* QUIZ */
+.option{
+  display:block;width:100%;margin:9px 0;padding:13px 16px;text-align:left;
+  background:#f1f5f9;color:var(--navy);border-radius:10px;font-weight:500;
+  border:1px solid var(--border);
+}
+.option:hover:not(:disabled){background:#dbeafe;border-color:#93c5fd}
+.option.correct{background:#bbf7d0!important;border-color:#22c55e!important;color:#14532d!important}
+.option.wrong{background:#fecaca!important;border-color:#ef4444!important;color:#7f1d1d!important}
+.quiz-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:13px;color:var(--muted)}
+
+/* DERS PROGRAMI */
+.schedule{display:grid;grid-template-columns:repeat(5,minmax(135px,1fr));gap:10px;overflow-x:auto}
+.day{background:#f8fafc;padding:12px;border-radius:10px;min-height:150px;border:1px solid var(--border)}
+.day h4{color:var(--navy);margin:0 0 10px;font-size:14px}
+.lesson{background:#fff;padding:10px;border-radius:8px;margin-bottom:8px;border-left:3px solid var(--purple);font-size:12px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.lesson small{display:block;color:var(--muted);margin-top:4px}
+.lesson button{margin-top:6px;padding:4px 8px;font-size:11px;border-radius:5px}
+
+/* PROFİL */
+.profile-head{display:flex;align-items:center;gap:15px;margin-bottom:18px}
+.profile-avatar{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;background:#dbeafe;color:var(--navy);font-size:24px;font-weight:bold}
+
+/* TOAST & MODAL */
+#toast{
+  position:fixed;bottom:24px;right:24px;background:var(--navy);color:#fff;
+  padding:13px 18px;border-radius:10px;display:none;z-index:200;box-shadow:0 8px 24px rgba(0,0,0,.2);
+}
+#confirmModal{
+  position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;
+  align-items:center;justify-content:center;z-index:300;padding:16px;
+}
+.modal-box{background:#fff;padding:24px;border-radius:16px;max-width:380px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.2)}
+.modal-box h3{margin-top:0}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}.sidebar{width:210px}}
+@media(max-width:740px){
+  .layout{display:block}
+  .sidebar{width:100%;display:flex;overflow-x:auto;padding:8px;border-bottom:1px solid var(--border);border-right:0}
+  .sidebar button{min-width:125px;text-align:center;flex-shrink:0}
+  .nav-title{display:none}
+  main{padding:14px}
+  .grid2,.grid3,.form-grid{grid-template-columns:1fr}
+  .form-grid .wide{grid-column:auto}
+}
+@media print{
+  .topbar,.sidebar,.no-print{display:none!important}
+  main{padding:0}.layout{display:block}
+  .page{display:none!important}
+  #reportPrint{display:block!important}
+}
+</style>
+</head>
+<body>
+
+<section id="login">
+  <div class="login-card">
+    <div class="logo">🎓 DersPusulam</div>
+    <div class="subtitle">Okul Yönetimi &amp; 9-12. Sınıf Eğitim Platformu</div>
+    <label for="role">Hesap türü</label>
+    <select id="role" onchange="changeRole()">
+      <option value="teacher">Öğretmen</option>
+      <option value="student">Öğrenci</option>
+    </select>
+    <div id="teacherLogin">
+      <label for="password">Öğretmen şifresi</label>
+      <input id="password" type="password" placeholder="Şifrenizi girin">
+    </div>
+    <div id="studentLogin" class="hidden">
+      <label for="studentNo">Öğrenci numarası</label>
+      <input id="studentNo" placeholder="Örn: 101 veya 102">
+    </div>
+    <button class="btn full" onclick="login()">SİSTEME GİRİŞ YAP →</button>
+    <div class="demo-btns">
+      <button class="btn btn-light" onclick="quickLogin('teacher')">Demo Öğretmen (1234)</button>
+      <button class="btn btn-purple" onclick="quickLogin('student')">Demo Öğrenci (101)</button>
+    </div>
+    <div class="login-note">
+      Demo öğretmen şifresi: <b>1234</b><br>
+      Demo öğrenci numaraları: <b>101</b> (9-A), <b>102</b> (10-A)
+    </div>
+  </div>
+</section>
+
+<div id="app">
+  <header class="topbar">
+    <div class="top-logo">🎓 DersPusulam <span>9-12. Sınıf</span></div>
+    <div class="user-area">
+      <div class="avatar" id="userAvatar">T</div>
+      <span id="userName" style="font-size:14px;font-weight:bold">Kullanıcı</span>
+      <button class="btn btn-light" onclick="logout()">Çıkış</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="menu"></nav>
+    <main>
+
+      <section class="page" id="dashboard">
+        <div class="page-heading">
+          <div><h1>Genel Bakış</h1><p>Okul yönetim ve eğitim merkezine hoş geldin.</p></div>
+          <span class="tag green">SİSTEM AKTİF</span>
+        </div>
+        <div class="cards">
+          <div class="card"><span class="card-icon">👨‍🎓</span><small>Toplam Öğrenci</small><strong id="studentCount">0</strong></div>
+          <div class="card"><span class="card-icon">🏫</span><small>Aktif Sınıf</small><strong id="classCount">0</strong></div>
+          <div class="card"><span class="card-icon">📚</span><small>Toplam Ödev</small><strong id="homeworkCount">0</strong></div>
+          <div class="card"><span class="card-icon">📢</span><small>Duyurular</small><strong id="announcementCount">0</strong></div>
+        </div>
+        <div class="panel no-print">
+          <h3>Hızlı İşlemler</h3>
+          <div class="actions">
+            <button class="btn" onclick="showPage('students')">+ Öğrenci Ekle</button>
+            <button class="btn btn-light" onclick="showPage('attendance')">Yoklama Al</button>
+            <button class="btn btn-purple" onclick="showPage('grades')">Not Gir</button>
+            <button class="btn btn-light" onclick="showPage('lessons')">Dersler &amp; Testler</button>
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="panel">
+            <h3>Günlük Yoklama Özeti</h3>
+            <div class="list-item">Geldi <b id="presentCount">0</b></div>
+            <div class="list-item">Gelmedi <b id="absentCount">0</b></div>
+            <div class="list-item">İzinli <b id="excusedCount">0</b></div>
+          </div>
+          <div class="panel">
+            <h3>Genel Başarı Ortalaması</h3>
+            <h1 style="font-size:36px;color:var(--blue);margin:6px 0" id="generalAverage">0</h1>
+            <div class="progress"><div id="averageBar" style="width:0%"></div></div>
+            <p style="color:var(--muted);font-size:12px">100 puan üzerinden</p>
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="panel"><h3>Son Eklenen Öğrenciler</h3><div id="recentStudents"></div></div>
+          <div class="panel"><h3>Son Duyurular</h3><div id="recentAnnouncements"></div></div>
+        </div>
+
+        <div class="panel no-print">
+          <h3>💾 Yedekleme ve Geri Yükleme (JSON)</h3>
+          <p style="color:var(--muted);font-size:13px;margin:0 0 12px">Tüm okul ve ilerleme verilerini JSON dosyası olarak yedekleyebilir veya daha önceki bir yedeği geri yükleyebilirsin.</p>
+          <div class="actions">
+            <button class="btn btn-light" onclick="exportBackupJSON()">Yedeği İndir (.json)</button>
+            <label class="btn btn-purple" style="margin:0;cursor:pointer">
+              Yedek Yükle (.json)
+              <input type="file" id="jsonImportFile" accept="application/json,.json" style="display:none" onchange="importBackupJSON(event)">
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="students">
+        <div class="page-heading"><div><h1>Öğrenci Yönetimi</h1><p>Öğrenci kayıtlarını ekle, düzenle veya sil.</p></div></div>
+        <div class="panel">
+          <h3>Yeni Öğrenci Ekle</h3>
+          <div class="form-grid">
+            <div><label>Ad Soyad *</label><input id="sName" placeholder="Örn: Ali Kaya"></div>
+            <div><label>Öğrenci Numarası *</label><input id="sNumber" placeholder="Örn: 103"></div>
+            <div><label>Sınıf *</label><input id="sClass" placeholder="Örn: 9-A"></div>
+            <div><label>Bölüm / Alan</label><input id="sBranch" placeholder="Örn: Sayısal"></div>
+            <div><label>E-posta</label><input id="sEmail"></div>
+            <div><label>Telefon</label><input id="sPhone"></div>
+          </div>
+          <button class="btn" onclick="addStudent()">+ ÖĞRENCİ EKLE</button>
+        </div>
+        <div class="panel">
+          <h3>Öğrenci Listesi</h3>
+          <div class="form-grid">
+            <div><input id="studentSearch" placeholder="İsim veya numara ara..." oninput="renderStudents()"></div>
+            <div><select id="studentFilter" onchange="renderStudents()"><option value="">Bütün sınıflar</option></select></div>
+          </div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Numara</th><th>Ad Soyad</th><th>Sınıf</th><th>Bölüm</th><th>İşlemler</th></tr></thead>
+            <tbody id="studentTable"></tbody>
+          </table></div>
+          <button class="btn btn-light" style="margin-top:12px" onclick="exportStudents()">CSV İNDİR</button>
+        </div>
+      </section>
+
+      <section class="page" id="profiles">
+        <div class="page-heading"><div><h1>Öğrenci Profilleri</h1><p>Not, devamsızlık ve quiz istatistikleri.</p></div></div>
+        <div class="panel">
+          <label>Öğrenci seç</label>
+          <select id="profileSelect" onchange="showProfile()"></select>
+          <div id="profileDetails"></div>
+        </div>
+      </section>
+
+      <section class="page" id="attendance">
+        <div class="page-heading"><div><h1>Yoklama Sistemi</h1><p>Günlük sınıf yoklamalarını kaydet.</p></div></div>
+        <div class="panel">
+          <div class="form-grid">
+            <div><label>Tarih</label><input type="date" id="attendanceDate"></div>
+            <div><label>Sınıf</label><select id="attendanceClass"></select></div>
+          </div>
+          <button class="btn" onclick="loadAttendance()">ÖĞRENCİLERİ GETİR</button>
+          <div id="attendanceList" style="margin-top:12px"></div>
+        </div>
+        <div class="panel">
+          <h3>Yoklama Geçmişi</h3>
+          <div class="form-grid">
+            <div><input type="date" id="historyDate" onchange="renderHistory()"></div>
+            <div><select id="historyClass" onchange="renderHistory()"><option value="">Bütün sınıflar</option></select></div>
+          </div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Tarih</th><th>Öğrenci</th><th>Sınıf</th><th>Durum</th></tr></thead>
+            <tbody id="historyTable"></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <section class="page" id="grades">
+        <div class="page-heading"><div><h1>Not ve Karne Sistemi</h1><p>Sınav notlarını ve karneleri yönet.</p></div></div>
+        <div class="panel">
+          <h3>Yeni Not Ekle</h3>
+          <label>Öğrenci</label><select id="gradeStudent"></select>
+          <div class="form-grid">
+            <div><label>Ders</label><input id="gradeLesson" placeholder="Matematik"></div>
+            <div><label>Sınav Türü</label>
+              <select id="gradeExam"><option>1. Yazılı</option><option>2. Yazılı</option><option>Uygulama</option><option>Performans</option></select>
+            </div>
+            <div><label>Not (0-100)</label><input id="gradeValue" type="number" min="0" max="100"></div>
+          </div>
+          <button class="btn" onclick="addGrade()">NOTU KAYDET</button>
+        </div>
+        <div class="panel">
+          <h3>Not Listesi</h3>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Öğrenci</th><th>Ders</th><th>Sınav</th><th>Not</th><th>İşlem</th></tr></thead>
+            <tbody id="gradeTable"></tbody>
+          </table></div>
+          <button class="btn btn-light" style="margin-top:12px" onclick="exportGrades()">NOTLARI CSV İNDİR</button>
+        </div>
+        <div class="panel">
+          <h3>Karne Görüntüle</h3>
+          <select id="reportStudent"></select>
+          <div class="actions">
+            <button class="btn" onclick="showReport()">KARNEYİ GÖSTER</button>
+            <button class="btn btn-light" onclick="printReport()">PDF / YAZDIR</button>
+          </div>
+          <div id="reportPreview" style="margin-top:12px"></div>
+        </div>
+      </section>
+
+      <section class="page" id="homework">
+        <div class="page-heading"><div><h1>Ödev Yönetimi</h1><p>Ödevleri oluştur ve teslim durumlarını takip et.</p></div></div>
+        <div class="panel">
+          <h3>Yeni Ödev Oluştur</h3>
+          <div class="form-grid">
+            <div><label>Ders</label><input id="hwLesson" placeholder="Örn: Matematik"></div>
+            <div><label>Sınıf</label><select id="hwClass"></select></div>
+            <div><label>Ödev Başlığı</label><input id="hwDescription"></div>
+            <div><label>Son Teslim Tarihi</label><input type="date" id="hwDate"></div>
+            <div class="wide"><label>Açıklama</label><textarea id="hwDetails" rows="2"></textarea></div>
+          </div>
+          <button class="btn" onclick="addHomework()">ÖDEV OLUŞTUR</button>
+        </div>
+        <div class="panel"><h3>Ödevler ve Teslimler</h3><div id="homeworkList"></div></div>
+      </section>
+
+      <section class="page" id="announcements">
+        <div class="page-heading"><div><h1>Duyuru ve Bildirimler</h1><p>Okul haberlerini paylaş.</p></div></div>
+        <div class="panel">
+          <h3>Yeni Duyuru Yayınla</h3>
+          <label>Duyuru Başlığı</label><input id="annTitle">
+          <label>Duyuru Metni</label><textarea id="annText" rows="3"></textarea>
+          <label>Hedef Kitle</label>
+          <select id="annTarget"><option value="all">Tüm okul</option><option value="student">Öğrenciler</option><option value="teacher">Öğretmenler</option></select>
+          <button class="btn" onclick="addAnnouncement()">DUYURU YAYINLA</button>
+        </div>
+        <div class="panel"><h3>Yayınlanan Duyurular</h3><div id="announcementList"></div></div>
+      </section>
+
+      <section class="page" id="timetable">
+        <div class="page-heading"><div><h1>Haftalık Ders Programı</h1><p>Sınıf bazlı ders çizelgesini yönet.</p></div></div>
+        <div class="panel">
+          <h3>Programa Ders Ekle</h3>
+          <div class="form-grid">
+            <div><label>Gün</label><select id="schDay"><option>Pazartesi</option><option>Salı</option><option>Çarşamba</option><option>Perşembe</option><option>Cuma</option></select></div>
+            <div><label>Ders Saati</label><select id="schHour"><option>1. Ders</option><option>2. Ders</option><option>3. Ders</option><option>4. Ders</option><option>5. Ders</option><option>6. Ders</option><option>7. Ders</option><option>8. Ders</option></select></div>
+            <div><label>Ders Adı</label><input id="schLesson" placeholder="Örn: Matematik"></div>
+            <div><label>Sınıf</label><input id="schClass" placeholder="Örn: 9-A"></div>
+            <div><label>Öğretmen</label><input id="schTeacher"></div>
+          </div>
+          <button class="btn" onclick="addSchedule()">DERSİ EKLE</button>
+        </div>
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+            <h3 style="margin:0">Haftalık Program</h3>
+            <select id="scheduleFilter" onchange="renderSchedule(this.value||null,'scheduleGrid')" style="width:auto;min-width:170px;margin:0">
+              <option value="">Bütün sınıflar</option>
+            </select>
+          </div>
+          <div class="schedule" id="scheduleGrid"></div>
+        </div>
+      </section>
+
+      <section class="page" id="myPanel">
+        <div class="hero">
+          <h2 id="myWelcome">Hoş geldin!</h2>
+          <p>Konularını çalış, tüm sınıfların testlerini çöz, ödev ve notlarını takip et.</p>
+          <button class="btn" style="background:#fff;color:var(--navy)" onclick="showPage('lessons')">Derslere &amp; Testlere Başla →</button>
+        </div>
+        <div class="panel">
+          <div class="profile-head">
+            <div class="profile-avatar" id="myAvatar">Ö</div>
+            <div><h2 id="myName" style="margin:0">Öğrenci</h2><p id="myInfo" style="margin:4px 0 0;color:var(--muted)"></p></div>
+          </div>
+        </div>
+        <div class="cards">
+          <div class="card"><small>Not Ortalamam</small><strong id="myAverage">0</strong></div>
+          <div class="card"><small>Devamsızlık</small><strong id="myAbsences">0</strong></div>
+          <div class="card"><small>Ödevlerim</small><strong id="myHomeworkCount">0</strong></div>
+          <div class="card"><small>Tamamlanan</small><strong id="myDone">0</strong></div>
+        </div>
+        <div class="grid2">
+          <div class="panel"><h3>Notlarım</h3><div class="table-wrap"><table><thead><tr><th>Ders</th><th>Sınav</th><th>Not</th></tr></thead><tbody id="myGrades"></tbody></table></div></div>
+          <div class="panel"><h3>Ödevlerim</h3><div id="myHomework"></div></div>
+        </div>
+        <div class="panel"><h3>Duyurular</h3><div id="myAnnouncements"></div></div>
+        <div class="panel"><h3>Devamsızlık Bilgim</h3><p id="myAttendance"></p></div>
+        <div class="panel"><h3>Ders Programım</h3><div class="schedule" id="mySchedule"></div></div>
+      </section>
+
+      <section class="page" id="lessons">
+        <div class="page-heading">
+          <div><h1>Lise Dersleri &amp; Üniteler</h1><p>Sınıf seviyeni seçip her ders için 5'er soruluk testleri çöz.</p></div>
+        </div>
+        <div class="grade-tabs" id="gradeTabs"></div>
+        <div class="lesson-grid" id="lessonGrid"></div>
+      </section>
+
+      <section class="page" id="units">
+        <button class="btn btn-light" style="margin-bottom:14px" onclick="showPage('lessons')">← Derslere dön</button>
+        <div class="page-heading">
+          <div><h1 id="lessonTitle"></h1><p id="unitSubtitle"></p></div>
+          <button class="btn" onclick="startQuiz(selectedGrade, currentSubject)">Bu Dersin Testini Çöz (5 Soru)</button>
+        </div>
+        <div class="lesson-grid" id="unitGrid"></div>
+      </section>
+
+      <section class="page" id="quiz">
+        <div class="page-heading">
+          <div><h1 id="quizTitle">Test</h1><p id="quizSub"></p></div>
+          <button class="btn btn-light" onclick="showPage('lessons')">← Derslere dön</button>
+        </div>
+        <div class="panel">
+          <div class="quiz-meta">
+            <span id="quizCounter">Soru 1 / 5</span>
+            <span id="quizScoreText">Doğru: 0</span>
+          </div>
+          <h3 id="question" style="font-size:18px;line-height:1.5"></h3>
+          <div id="answers"></div>
+          <p id="feedback" style="font-weight:bold;min-height:22px"></p>
+          <div class="actions" style="margin-top:12px">
+            <button class="btn" id="nextBtn" onclick="nextQuestion()">Sonraki Soru →</button>
+            <button class="btn btn-light hidden" id="retryBtn" onclick="startQuiz(selectedGrade, currentSubject)">Testi Tekrar Çöz</button>
+            <button class="btn btn-purple hidden" id="backLessonsBtn" onclick="showPage('lessons')">Derslere Dön</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="pdf">
+        <div class="page-heading"><div><h1>📖 PDF Kitaplığım</h1><p>Ders kitabı PDF'lerini tarayıcıda görüntüle.</p></div></div>
+        <div class="panel">
+          <input type="file" id="pdfFile" accept="application/pdf">
+          <p id="fileName" style="font-weight:bold;color:var(--blue)"></p>
+          <iframe id="viewer" style="width:100%;height:520px;border:1px solid var(--border);border-radius:10px;background:#f8fafc"></iframe>
+          <p style="color:var(--muted);font-size:12px;margin-top:10px">Yüklenen PDF sadece bu tarayıcı oturumunda açılır, sunucuya gönderilmez.</p>
+          <a href="https://tymm.meb.gov.tr/ders-kitaplari/ortaogretim" target="_blank" rel="noopener" style="color:var(--blue);font-weight:bold;font-size:13px">MEB resmî ders kitapları ↗</a>
+        </div>
+      </section>
+
+      <section class="page" id="ai">
+        <div class="page-heading"><div><h1>🤖 AI Öğretmen</h1><p>Yapay zekâ destekli öğrenme asistanı.</p></div></div>
+        <div class="panel">
+          <h3>Yakında Aktif</h3>
+          <p>Bu modül gelecekte güvenli bir sunucu ve AI API bağlantısı ile yüklediğin PDF'leri özetlemek, soru üretmek ve adım adım çözüm anlatmak için tasarlanmıştır.</p>
+          <div class="notice">Şu an için 9, 10, 11 ve 12. sınıfların tamamındaki 9 ders için toplam <b>180 soru</b> doğrudan sistem içinde çevrimdışı olarak çözülebilir.</div>
+        </div>
+      </section>
+
+      <section class="page" id="progress">
+        <div class="page-heading"><div><h1>📊 Öğrenci İlerlemem</h1><p>Çözülen testler ve başarı oranın.</p></div></div>
+        <div class="cards">
+          <div class="card"><small>Çözülen Soru</small><strong id="progTotal">0</strong></div>
+          <div class="card"><small>Doğru Cevap</small><strong id="progCorrect">0</strong></div>
+          <div class="card"><small>Yanlış Cevap</small><strong id="progWrong">0</strong></div>
+          <div class="card"><small>Başarı Oranı</small><strong id="progPercent">0%</strong></div>
+        </div>
+        <div class="panel">
+          <h3>Genel Başarı Çubuğu</h3>
+          <div class="progress"><div id="progBar" style="width:0%"></div></div>
+          <div class="actions" style="margin-top:14px">
+            <button class="btn btn-red" onclick="resetQuizProgress()">İlerlemeyi Sıfırla</button>
+            <button class="btn btn-light" onclick="exportBackupJSON()">Verileri Yedekle (.json)</button>
+            <label class="btn btn-purple" style="margin:0;cursor:pointer">
+              Yedek Geri Yükle (.json)
+              <input type="file" accept="application/json,.json" style="display:none" onchange="importBackupJSON(event)">
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section id="reportPrint" class="page"><div id="printContent"></div></section>
+
+    </main>
+  </div>
+</div>
+
+<div id="toast"></div>
+<div id="confirmModal">
+  <div class="modal-box">
+    <h3 id="confirmTitle">Onay</h3>
+    <p id="confirmMessage" style="color:var(--muted);font-size:14px"></p>
+    <div class="modal-actions">
+      <button class="btn btn-light" onclick="closeConfirm(false)">Vazgeç</button>
+      <button class="btn btn-red" onclick="closeConfirm(true)">Onayla</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const KEY = "derspusulam_okul_v3";
+const days = ["Pazartesi","Salı","Çarşamba","Perşembe","Cuma"];
+const hours = ["1. Ders","2. Ders","3. Ders","4. Ders","5. Ders","6. Ders","7. Ders","8. Ders"];
+const gradesList = ["9","10","11","12"];
+
+const curriculum = {
+  "9": {
+    "Matematik":["Sayılar","Nicelikler ve Değişimler","Geometrik Şekiller","Eşlik ve Benzerlik","Algoritma ve Bilişim"],
+    "Fizik":["Fizik Bilimi ve Kariyer","Kuvvet ve Hareket","Akışkanlar","Enerji"],
+    "Kimya":["Etkileşim","Çeşitlilik","Sürdürülebilirlik"],
+    "Biyoloji":["Yaşam","Organizasyon","Ekosistem"],
+    "Türk Dili ve Edebiyatı":["Sözün İnceliği","Anlam Arayışı","Anlatma Sanatı"],
+    "Tarih":["Geçmişin İnşa Sürecinde Tarih","Eski Çağ Medeniyetleri","Orta Çağ"],
+    "Coğrafya":["Coğrafyanın Doğası","Mekânsal Bilgi Teknolojileri","Doğal Sistemler"],
+    "İngilizce":["School Life","Classroom Life","Personal Life"],
+    "Din Kültürü":["Allah-İnsan İlişkisi","İslam'da İnanç Esasları"]
+  },
+  "10": {
+    "Matematik":["Sayma ve Olasılık","Fonksiyonlar","Polinomlar","İkinci Dereceden Denklemler","Dörtgenler ve Çokgenler"],
+    "Fizik":["Elektrik ve Manyetizma","Basınç ve Kaldırma Kuvveti","Dalgalar","Optik"],
+    "Kimya":["Kimyanın Temel Kanunları","Karışımlar","Asitler, Bazlar ve Tuzlar","Kimya Her Yerde"],
+    "Biyoloji":["Hücre Bölünmeleri","Kalıtım","Ekosistem Ekolojisi"],
+    "Türk Dili ve Edebiyatı":["Hikâye","Şiir","Destan ve Efsane","Roman"],
+    "Tarih":["Yerleşme ve Devletleşme","Beylikten Devlete","Dünya Gücü Osmanlı"],
+    "Coğrafya":["Dünya'nın Tektonik Oluşumu","Su, Toprak ve Bitki","Nüfus"],
+    "İngilizce":["School Life","Plans","Legendary Figure","Traditions"],
+    "Din Kültürü":["Allah-İnsan İlişkisi","Hz. Muhammed ve Gençlik","Din ve Hayat"]
+  },
+  "11": {
+    "Matematik":["Trigonometri","Analitik Geometri","Fonksiyonlarda Uygulamalar","Çember ve Daire","Uzay Geometri"],
+    "Fizik":["Kuvvet ve Hareket","Elektrik ve Manyetizma","İş, Güç, Enerji II"],
+    "Kimya":["Modern Atom Teorisi","Gazlar","Sıvı Çözeltiler","Kimyasal Denge"],
+    "Biyoloji":["İnsan Fizyolojisi","Komünite ve Popülasyon Ekolojisi"],
+    "Türk Dili ve Edebiyatı":["Hikâye","Şiir","Makale","Sohbet ve Fıkra","Roman"],
+    "Tarih":["Değişen Dünya Dengeleri","Değişim Çağında Avrupa ve Osmanlı","Uluslararası İlişkilerde Denge"],
+    "Coğrafya":["Biyoçeşitlilik","Ekonomi ve Doğal Kaynaklar","Küresel Ticaret"],
+    "İngilizce":["Future Jobs","Hobbies and Skills","Hard Times","What a Life"],
+    "Din Kültürü":["Dünya ve Ahiret","Kur'an'a Göre Hz. Muhammed","İnançla İlgili Meseleler"]
+  },
+  "12": {
+    "Matematik":["Üstel ve Logaritmik Fonksiyonlar","Diziler","Trigonometri II","Türev","İntegral"],
+    "Fizik":["Çembersel Hareket","Basit Harmonik Hareket","Dalga Mekaniği","Modern Fizik"],
+    "Kimya":["Kimya ve Elektrik","Karbon Kimyasına Giriş","Organik Bileşikler"],
+    "Biyoloji":["Genden Proteine","Canlılarda Enerji Dönüşümleri","Bitki Biyolojisi"],
+    "Türk Dili ve Edebiyatı":["Cumhuriyet Dönemi Hikâye","Şiir","Roman","Tiyatro","Deneme"],
+    "Tarih":["20. Yüzyıl Başlarında Osmanlı","Millî Mücadele","Atatürkçülük ve Türk İnkılabı"],
+    "Coğrafya":["Ekstrem Doğa Olayları","Türkiye'de Bölgesel Kalkınma","Küresel Ortam"],
+    "İngilizce":["Music","Friendship","Human Rights","Coming Soon"],
+    "Din Kültürü":["İslam ve Bilim","Anadolu'da İslam","İslam Düşüncesinde Tasavvuf"]
+  }
+};
+
+const questionBank = {
+  "9": {
+    "Matematik":[
+      {q:"2³ + √81 kaçtır?",a:["15","16","17","18"],c:2,e:"8 + 9 = 17."},
+      {q:"√2 hangi sayı kümesine aittir?",a:["Doğal","Tam","Rasyonel","İrrasyonel"],c:3,e:"Kök dışına tam çıkamadığı için irrasyoneldir."},
+      {q:"(a - b)² açılımı aşağıdakilerden hangisidir?",a:["a²-b²","a²-2ab+b²","a²+2ab+b²","a²+b²"],c:1,e:"İki terimin farkının karesidir."},
+      {q:"-4 sayısı aşağıdaki kümelerden hangisine aittir?",a:["Doğal sayılar","Tam sayılar","İrrasyonel sayılar","Sayma sayıları"],c:1,e:"Negatif tam sayılar Z kümesindedir."},
+      {q:"Bir üçgenin iç açıları toplamı kaç derecedir?",a:["90°","180°","270°","360°"],c:1,e:"Tüm üçgenlerde iç açılar toplamı 180°'dir."}
+    ],
+    "Fizik":[
+      {q:"SI birim sisteminde kuvvetin birimi nedir?",a:["Joule","Watt","Newton","Pascal"],c:2,e:"Kuvvet birimi Newton (N)'dur."},
+      {q:"Aşağıdakilerden hangisi vektörel büyüklüktür?",a:["Kütle","Zaman","Sıcaklık","Hız"],c:3,e:"Hız yön ve büyüklük bildirir."},
+      {q:"Özkütle (yoğunluk) formülü nedir?",a:["d = m/V","d = m·V","d = V/m","d = F/A"],c:0,e:"Kütle bölü hacimdir."},
+      {q:"Birim zamandaki yer değiştirmeye ne denir?",a:["Sürat","Hız","İvme","Kuvvet"],c:1,e:"Yer değiştirme/zaman hızı verir."},
+      {q:"Enerjinin SI birimi hangisidir?",a:["Newton","Joule","Volt","Metre"],c:1,e:"İş ve enerjinin birimi Joule'dür."}
+    ],
+    "Kimya":[
+      {q:"Suyun kimyasal formülü nedir?",a:["CO₂","NaCl","H₂O","O₂"],c:2,e:"İki hidrojen ve bir oksijen atomundan oluşur."},
+      {q:"Periyodik sistemde yatay sıralara ne ad verilir?",a:["Grup","Periyot","Katman","Aile"],c:1,e:"Yatay sıralar periyot olarak adlandırılır."},
+      {q:"Sodyum elementinin sembolü nedir?",a:["S","So","Na","K"],c:2,e:"Latince Natrium'dan gelir."},
+      {q:"Atomun çekirdeğinde hangi tanecikler bulunur?",a:["Proton ve elektron","Proton ve nötron","Nötron ve elektron","Sadece proton"],c:1,e:"Elektronlar katmanlarda yer alır."},
+      {q:"Aşağıdakilerden hangisi bir bileşiktir?",a:["Altın (Au)","Hava","Tuzlu su","Sofra tuzu (NaCl)"],c:3,e:"NaCl iki farklı elementin kimyasal birleşimidir."}
+    ],
+    "Biyoloji":[
+      {q:"Hücrenin enerji santrali olarak bilinen organel hangisidir?",a:["Ribozom","Mitokondri","Lizozom","Golgi"],c:1,e:"Mitokondri ATP sentezler."},
+      {q:"Aşağıdakilerden hangisi tüm canlıların ortak özelliklerinden biridir?",a:["Fotosentez","Boşaltım","Akciğer solunumu","Eşeyli üreme"],c:1,e:"Her canlı atıklarını uzaklaştırır."},
+      {q:"Protein sentezinin gerçekleştiği organel nedir?",a:["Ribozom","Koful","Sentrozom","Kloroplast"],c:0,e:"Ribozom tüm hücrelerde bulunur."},
+      {q:"DNA molekülündeki şeker türü hangisidir?",a:["Riboz","Deoksiriboz","Glikoz","Fruktoz"],c:1,e:"Deoksiribonükleik asit."},
+      {q:"Bitki hücrelerinde bulunup hayvan hücrelerinde bulunmayan yapı hangisidir?",a:["Hücre zarı","Ribozom","Hücre duvarı","Mitokondri"],c:2,e:"Selüloz hücre duvarı bitkilere özgüdür."}
+    ],
+    "Türk Dili ve Edebiyatı":[
+      {q:"Aşağıdakilerden hangisi bir söz sanatıdır?",a:["Özne","Teşbih","Zarf","Edat"],c:1,e:"Teşbih benzetme sanatıdır."},
+      {q:"Olay, yer, zaman ve kişi unsurlarını barındıran kısa edebî tür hangisidir?",a:["Hikâye","Makale","Fıkra","Deneme"],c:0,e:"Hikâye (öykü) kısa anlatı türüdür."},
+      {q:"Bir metinde anlatılanların okuyucuda bıraktığı izlenime ne denir?",a:["İma","Ana düşünce","Konu","Üslup"],c:1,e:"Asıl verilmek istenen mesajdır."},
+      {q:"'Güneş gibi parlıyordu' cümlesinde hangi sanat vardır?",a:["İstiare","Kinaye","Teşbih","Tevriye"],c:2,e:"'Gibi' edatı ile benzetme yapılmıştır."},
+      {q:"Türkçede kelimenin anlamını değiştiren eklere ne denir?",a:["Çekim eki","Yapım eki","İyelik eki","Hal eki"],c:1,e:"Yapım ekleri yeni kelime türetir."}
+    ],
+    "Tarih":[
+      {q:"Tarih öncesi çağları araştıran yardımcı bilim dalı hangisidir?",a:["Arkeoloji","Nümizmatik","Epigrafi","Heraldik"],c:0,e:"Kazı bilimi arkeolojidir."},
+      {q:"Yazıyı ilk kullanan uygarlık hangisidir?",a:["Mısırlılar","Sümerler","Hititler","Lidyalılar"],c:1,e:"Çivi yazısını Sümerler icat etmiştir."},
+      {q:"Parayı ilk kullanan Anadolu uygarlığı hangisidir?",a:["Frigler","İyonlar","Lidyalılar","Urartular"],c:2,e:"Lidyalılar ticareti kolaylaştırmak için parayı buldu."},
+      {q:"Tarihi olaylar incelenirken aşağıdakilerden hangisi yapılmaz?",a:["Neden-sonuç ilişkisi kurmak","Belgelere dayanmak","Bugünün şartlarıyla yargılamak","Objektif olmak"],c:2,e:"Olaylar kendi döneminin şartlarıyla değerlendirilir."},
+      {q:"Aşağıdakilerden hangisi yazılı kaynak değildir?",a:["Ferman","Para","Taş balta","Antlaşma"],c:2,e:"Taş balta yazısız (arkeolojik) bir buluntudur."}
+    ],
+    "Coğrafya":[
+      {q:"Dünya'nın kendi ekseni etrafında dönmesi sonucu ne oluşur?",a:["Mevsimler","Gece-gündüz","Ekinoks","Kutup geceleri"],c:1,e:"Günlük hareket gece-gündüzü oluşturur."},
+      {q:"Haritalardaki küçültme oranına ne ad verilir?",a:["Lejant","Ölçek","Projeksiyon","İzohips"],c:1,e:"Ölçek, harita ile gerçek uzaklık oranıdır."},
+      {q:"Ekvator'a paralel olarak çizilen hayalî çemberlere ne denir?",a:["Meridyen","Paralel","Eksen","Kutup"],c:1,e:"Paraleller doğu-batı yönlüdür."},
+      {q:"Türkiye hangi yarım kürededir?",a:["Güney","Kuzey","Batı","Güneybatı"],c:1,e:"Türkiye Ekvator'un kuzeyindedir."},
+      {q:"Bir yerin deniz seviyesinden yüksekliğine ne denir?",a:["Enlem","Boylam","Yükselti (Rakım)","Eğim"],c:2,e:"Rakım deniz seviyesine göre yüksekliktir."}
+    ],
+    "İngilizce":[
+      {q:"'Good morning' ne anlama gelir?",a:["İyi geceler","Günaydın","Hoşça kal","İyi akşamlar"],c:1,e:"Sabah selamlama ifadesidir."},
+      {q:"She ___ a student.",a:["am","is","are","be"],c:1,e:"'She' öznesi ile 'is' kullanılır."},
+      {q:"'Library' kelimesinin Türkçe karşılığı nedir?",a:["Kantin","Sınıf","Kütüphane","Bahçe"],c:2,e:"Library = Kütüphane."},
+      {q:"I ___ to school every day.",a:["go","goes","going","went"],c:0,e:"Geniş zamanda 'I' öznesi ile fiil yalın kalır."},
+      {q:"What time is it? sorusuna hangisi uygun cevaptır?",a:["It is blue.","It is ten o'clock.","I am fine.","Yes, I do."],c:1,e:"Saat sorusuna saatle cevap verilir."}
+    ],
+    "Din Kültürü":[
+      {q:"İslam'ın beş şartından biri aşağıdakilerden hangisidir?",a:["Adak","Zekât","Kurban","Sadaka"],c:1,e:"Namaz, oruç, zekât, hac ve kelime-i şehadet."},
+      {q:"Allah'ın her şeyi bilmesi sıfatına ne denir?",a:["İlim","İrade","Kudret","Semi"],c:0,e:"İlim, sonsuz bilgi sahibi olmaktır."},
+      {q:"Kur'an-ı Kerim'in ilk suresi hangisidir?",a:["Bakara","İhlas","Fatiha","Nas"],c:2,e:"Açılış anlamına gelen Fatiha suresidir."},
+      {q:"Peygamberlerin güvenilir olma sıfatı hangisidir?",a:["Sıdk","Emanet","Tebliğ","Fetanet"],c:1,e:"Emanet, güvenilirlik demektir."},
+      {q:"İslam'da inanç esaslarını konu alan bilim dalı hangisidir?",a:["Fıkıh","Kelam","Tefsir","Siyer"],c:1,e:"İnanç esaslarını Kelam inceler."}
+    ]
+  },
+  "10": {
+    "Matematik":[
+      {q:"5! (5 faktöriyel) kaçtır?",a:["60","100","120","150"],c:2,e:"5·4·3·2·1 = 120."},
+      {q:"C(5,2) kombinasyonunun değeri nedir?",a:["10","15","20","25"],c:0,e:"(5·4)/(2·1) = 10."},
+      {q:"f(x) = 3x - 4 ise f(3) kaçtır?",a:["3","5","7","9"],c:1,e:"3·3 - 4 = 5."},
+      {q:"x² - 9 = 0 denkleminin kökleri nelerdir?",a:["0 ve 9","-3 ve 3","3 ve 9","-9 ve 9"],c:1,e:"(x-3)(x+3)=0 => x = ±3."},
+      {q:"Bir dörtgenin iç açıları toplamı kaç derecedir?",a:["180°","270°","360°","540°"],c:2,e:"(4-2)·180° = 360°."}
+    ],
+    "Fizik":[
+      {q:"Ohm Kanunu'nun formülü nedir?",a:["V = I·R","P = I·V","F = m·a","E = m·c²"],c:0,e:"Gerilim = Akım × Direnç."},
+      {q:"Sıvı basıncı aşağıdakilerden hangisine bağlı değildir?",a:["Derinlik","Sıvının özkütlesi","Yerçekimi ivmesi","Kabın şekli"],c:3,e:"P = h·d·g formülünde kabın şekli yoktur."},
+      {q:"Dalga boyu ile frekans arasındaki ilişki nasıldır?",a:["Doğru orantılı","Ters orantılı","Bağımsız","Karesiyle orantılı"],c:1,e:"v = λ·f olduğundan sabit hızda ters orantılıdır."},
+      {q:"Düzlem aynada oluşan görüntü nasıldır?",a:["Gerçek ve ters","Sanal ve düz","Küçük ve ters","Büyük ve ters"],c:1,e:"Düzlem aynada görüntü sanal, düz ve cisimle aynı boydadır."},
+      {q:"Seri bağlı dirençlerde eşdeğer direnç nasıl bulunur?",a:["Toplanarak","Çarpılarak","Bölünerek","Fark alınarak"],c:0,e:"Reş = R₁ + R₂ + ..."}
+    ],
+    "Kimya":[
+      {q:"Avogadro sayısı yaklaşık kaçtır?",a:["6,02×10²³","3,14×10²³","9,8×10²⁰","1,6×10⁻¹⁹"],c:0,e:"1 mol tanecik 6,02×10²³ adettir."},
+      {q:"pH değeri 7'den küçük olan çözeltiler nedir?",a:["Asit","Baz","Nötr","Tuz"],c:0,e:"pH < 7 asidik, pH > 7 baziktir."},
+      {q:"Aşağıdakilerden hangisi homojen karışımdır?",a:["Tuzlu su","Kum-su","Zeytinyağı-su","Duman"],c:0,e:"Çözeltiler homojen karışımlardır."},
+      {q:"Kütlenin Korunumu Kanunu'nu kim bulmuştur?",a:["Lavoisier","Dalton","Bohr","Mendeleyev"],c:0,e:"Antoine Lavoisier tarafından ortaya konulmuştur."},
+      {q:"Asitler mavi turnusol kâğıdını hangi renge çevirir?",a:["Yeşil","Sarı","Kırmızı","Mor"],c:2,e:"Asitler kızartır, bazlar morartır."}
+    ],
+    "Biyoloji":[
+      {q:"Kromozom sayısının yarıya indiği hücre bölünmesi hangisidir?",a:["Mitoz","Mayoz","Amitoz","Tomurcuklanma"],c:1,e:"Mayoz bölünme üreme ana hücrelerinde gerçekleşir."},
+      {q:"Bir karakteri belirleyen genlerin her birine ne denir?",a:["Alel","Lokus","Kromozom","Fenotip"],c:0,e:"Alel genler homolog kromozomlarda bulunur."},
+      {q:"Aa × Aa çaprazlamasında aa oluşma olasılığı nedir?",a:["%0","%25","%50","%75"],c:1,e:"AA, Aa, Aa, aa -> 1/4 = %25."},
+      {q:"Ekosistemde kendi besinini üreten canlılara ne denir?",a:["Tüketici","Ayrıştırıcı","Üretici","Parazit"],c:2,e:"Ototrof (üretici) canlılar."},
+      {q:"Mitoz bölünme sonucunda kaç yeni hücre oluşur?",a:["1","2","4","8"],c:1,e:"Kromozom sayısı değişmeden 2 hücre oluşur."}
+    ],
+    "Türk Dili ve Edebiyatı":[
+      {q:"Türk edebiyatının bilinen ilk yazılı eserleri hangileridir?",a:["Orhun Abideleri","Kutadgu Bilig","Divanü Lügati't-Türk","Dede Korkut"],c:0,e:"8. yüzyılda dikilen Orhun (Göktürk) Abideleridir."},
+      {q:"Aşağıdakilerden hangisi halk edebiyatı nazım biçimidir?",a:["Gazel","Kaside","Koşma","Mesnevi"],c:2,e:"Koşma âşık tarzı halk edebiyatı biçimidir."},
+      {q:"Dede Korkut Hikâyeleri hangi dönem ürünüdür?",a:["İslamiyet öncesi","Geçiş dönemi","Tanzimat","Cumhuriyet"],c:1,e:"Sözlü gelenekten yazıya geçiş dönemine aittir."},
+      {q:"Divan edebiyatında beyitlerle yazılan ve aşkı anlatan nazım biçimi nedir?",a:["Gazel","Mani","Türkü","Varsağı"],c:0,e:"Gazel genellikle aşk ve güzellik temasını işler."},
+      {q:"Aruz ölçüsü Türk edebiyatına hangi medeniyet etkisiyle girmiştir?",a:["Çin","Hint","İslam (Arap-Fars)","Yunan"],c:2,e:"İslamiyet'in kabulüyle kullanılmaya başlanmıştır."}
+    ],
+    "Tarih":[
+      {q:"Osmanlı Devleti'nin kurucusu kimdir?",a:["Orhan Gazi","Osman Bey","I. Murad","Fatih Sultan Mehmet"],c:1,e:"1299'da Osman Bey tarafından kurulmuştur."},
+      {q:"İstanbul hangi yılda fethedilmiştir?",a:["1071","1299","1453","1517"],c:2,e:"Fatih Sultan Mehmet tarafından 1453'te fethedildi."},
+      {q:"Osmanlı'da ilk düzenli ordu (Yaya ve Müsellem) kimin zamanında kuruldu?",a:["Osman Bey","Orhan Bey","Yıldırım Bayezid","Kanuni"],c:1,e:"Orhan Bey döneminde kurulmuştur."},
+      {q:"Preveze Deniz Savaşı'nı kazanan Osmanlı kaptan-ı deryası kimdir?",a:["Piri Reis","Turgut Reis","Barbaros Hayreddin Paşa","Sokullu"],c:2,e:"1538 Preveze Zaferi."},
+      {q:"Osmanlı'da toprak sistemine bağlı askerî yapılanmaya ne denir?",a:["Tımar sistemi","Millet sistemi","Lonca","İltizam"],c:0,e:"Tımarlı sipahiler bu sistemle yetişirdi."}
+    ],
+    "Coğrafya":[
+      {q:"Yer kabuğunun kırılıp yer değiştirmesi sonucu oluşan olay hangisidir?",a:["Heyelan","Deprem","Erozyon","Çığ"],c:1,e:"Tektonik depremler fay hatlarında oluşur."},
+      {q:"Türkiye'de en fazla yağış alan bölge hangisidir?",a:["İç Anadolu","Ege","Karadeniz","Güneydoğu"],c:2,e:"Özellikle Doğu Karadeniz her mevsim yağışlıdır."},
+      {q:"Nüfus piramitlerinde tabanın geniş olması neyi gösterir?",a:["Yaşlı nüfusun fazlalığını","Doğum oranının yüksekliğini","Göç verildiğini","Eğitim seviyesinin yüksekliğini"],c:1,e:"Taban 0-14 yaş grubunu temsil eder."},
+      {q:"Kızılırmak aşağıdaki denizlerden hangisine dökülür?",a:["Ege","Marmara","Akdeniz","Karadeniz"],c:3,e:"Samsun'dan Karadeniz'e dökülür."},
+      {q:"Dış kuvvetlerin başında aşağıdakilerden hangisi gelir?",a:["Akarsular","Depremler","Volkanizma","Epirojenez"],c:0,e:"Türkiye'de en etkili dış kuvvet akarsulardır."}
+    ],
+    "İngilizce":[
+      {q:"Yesterday, I ___ a good movie.",a:["watch","watched","watching","watches"],c:1,e:"'Yesterday' geçmiş zaman bildirir."},
+      {q:"I am going to ___ my grandparents next week.",a:["visit","visited","visiting","visits"],c:0,e:"'be going to' yapısından sonra fiil yalın gelir."},
+      {q:"If it rains, we ___ stay at home.",a:["will","would","did","are"],c:0,e:"Type 1 if clause."},
+      {q:"Which word means 'gelenek'?",a:["Habit","Tradition","Hobby","Legend"],c:1,e:"Tradition = Gelenek."},
+      {q:"They ___ playing football when I saw them.",a:["are","were","is","was"],c:1,e:"Past Continuous Tense."}
+    ],
+    "Din Kültürü":[
+      {q:"İslam dininde akıl ve irade sahibi insanın sorumluluk yaşına ne denir?",a:["Buluğ","Çocukluk","Yaşlılık","Gençlik"],c:0,e:"Ergenlik (buluğ) çağı ile mükellefiyet başlar."},
+      {q:"Allah'ın insanlara gönderdiği ilahi mesajları ileten peygamberlik görevi nedir?",a:["Nübüvvet","Ubudiyet","Tevhid","İhlas"],c:0,e:"Nübüvvet peygamberlik demektir."},
+      {q:"Aşağıdakilerden hangisi ibadetlerde temel ilkelerden biridir?",a:["Gösteriş","İhlas (samimiyet)","Zorlama","Alışkanlık"],c:1,e:"İbadetler yalnızca Allah rızası için yapılmalıdır."},
+      {q:"Kur'an'da adı geçen ve gençlere örnek gösterilen kıssa hangisidir?",a:["Ashab-ı Kehf","Ebu Leheb","Karun","Firavun"],c:0,e:"Mağara arkadaşları kıssası."},
+      {q:"İslam'da toplumsal yardımlaşmayı sağlayan farz ibadet hangisidir?",a:["Zekât","Oruç","Namaz","Umre"],c:0,e:"Zekât zenginlerden ihtiyaç sahiplerine verilir."}
+    ]
+  },
+  "11": {
+    "Matematik":[
+      {q:"sin²x + cos²x toplamı daima kaça eşittir?",a:["0","1","2","-1"],c:1,e:"Temel trigonometrik özdeşliktir."},
+      {q:"sin(30°) değeri kaçtır?",a:["1/2","√2/2","√3/2","1"],c:0,e:"Özel açı değeridir."},
+      {q:"A(2,3) ve B(6,7) noktalarının orta noktası nedir?",a:["(4,5)","(3,4)","(8,10)","(2,2)"],c:0,e:"((2+6)/2, (3+7)/2) = (4,5)."},
+      {q:"y = 4x - 7 doğrusunun eğimi kaçtır?",a:["-7","4","1/4","7"],c:1,e:"y = mx + n denkleminde m eğimdir."},
+      {q:"Yarıçapı r = 3 olan çemberin çevresi nedir?",a:["3π","6π","9π","12π"],c:1,e:"2πr = 6π."}
+    ],
+    "Fizik":[
+      {q:"Vektörlerde bileşke kuvveti bulmak için hangisi kullanılır?",a:["Uç uca ekleme","Ohm kanunu","Bernoulli","Snell"],c:0,e:"Uç uca ekleme veya paralelkenar yöntemi."},
+      {q:"Sürtünmesiz ortamda serbest düşen cismin ivmesi nedir?",a:["0","g (yerçekimi)","2g","v/t"],c:1,e:"Sabit g ivmesiyle hızlanır."},
+      {q:"Momentumun formülü nedir?",a:["P = m·v","F = m·a","W = F·x","E = 1/2mv²"],c:0,e:"Kütle ile hızın çarpımıdır."},
+      {q:"Tork (moment) neyin ölçüsüdür?",a:["Isı","Kuvvetin döndürme etkisi","Basınç","Elektrik"],c:1,e:"Tork = F·d."},
+      {q:"İki noktasal yük arasındaki etkileşim kuvveti hangi yasayla bulunur?",a:["Coulomb Yasası","Hooke Yasası","Pascal İlkesi","Boyle Yasası"],c:0,e:"F = k·q₁·q₂/d²."}
+    ],
+    "Kimya":[
+      {q:"s orbitali en fazla kaç elektron alabilir?",a:["2","6","10","14"],c:0,e:"s=2, p=6, d=10, f=14."},
+      {q:"İdeal gaz denklemi hangisidir?",a:["PV = nRT","d = m/V","Q = mcΔT","M = n/V"],c:0,e:"Basınç·Hacim = Mol·R·Sıcaklık."},
+      {q:"Molarite (derişim) birimi nedir?",a:["mol/L","g/mL","L/mol","g/mol"],c:0,e:"1 litre çözeltideki çözünen mol sayısıdır."},
+      {q:"Ekzotermik tepkimelerde ısı hangi yöndedir?",a:["Alınır","Açığa çıkar","Değişmez","Sadece sıvıda olur"],c:1,e:"ΔH < 0, dışarı ısı verilir."},
+      {q:"Denge tepkimelerinde ileri ve geri tepkime hızları nasıldır?",a:["İleri büyük","Geri büyük","Eşit","Sıfır"],c:2,e:"Dinamik dengede hızlar eşittir."}
+    ],
+    "Biyoloji":[
+      {q:"Sinir sisteminin temel yapı birimi nedir?",a:["Nefron","Nöron","Alveol","Osteosit"],c:1,e:"Nöron (sinir hücresi)."},
+      {q:"İnsanda kanı pompalayan organ hangisidir?",a:["Akciğer","Böbrek","Kalp","Karaciğer"],c:2,e:"4 odacıklı kaslı organdır."},
+      {q:"Oksijen ve karbondioksit değişiminin gerçekleştiği akciğer yapısı nedir?",a:["Alveol","Bronş","Soluk borusu","Diyafram"],c:0,e:"Gaz alışverişi alveollerde olur."},
+      {q:"Böbreğin süzme birimine ne ad verilir?",a:["Nefron","Nöron","Villus","Glomerulus"],c:0,e:"Her böbrekte yaklaşık bir milyon nefron vardır."},
+      {q:"Kan şekerini düşüren hormon hangisidir?",a:["Glukagon","İnsülin","Adrenalin","Tiroksin"],c:1,e:"Pankreastan salgılanan insülin hormonu."}
+    ],
+    "Türk Dili ve Edebiyatı":[
+      {q:"Tanzimat edebiyatının ilk yerli romanı hangisidir?",a:["Taaşşuk-ı Talat ve Fitnat","İntibah","Araba Sevdası","Mai ve Siyah"],c:0,e:"Şemsettin Sami tarafından yazılmıştır."},
+      {q:"Edebî akımlardan 'gerçekçilik' hangisidir?",a:["Romantizm","Realizm","Sembolizm","Klasisizm"],c:1,e:"Realizm gözleme dayanır."},
+      {q:"Gazete çevresinde gelişen öğretici metin türü hangisidir?",a:["Makale","Roman","Tiyatro","Hikâye"],c:0,e:"Makale bilimsel ve kanıtlanabilir yazıdır."},
+      {q:"Servetifünun döneminin en önemli romancısı kimdir?",a:["Halit Ziya Uşaklıgil","Namık Kemal","Şinasi","Yunus Emre"],c:0,e:"Aşk-ı Memnu ve Mai ve Siyah yazarıdır."},
+      {q:"Türk edebiyatında ilk psikolojik roman hangisidir?",a:["Eylül","Zehra","Çalıkuşu","Yaban"],c:0,e:"Mehmet Rauf'un Eylül adlı eseridir."}
+    ],
+    "Tarih":[
+      {q:"Osmanlı'nın Avrupa'da ilk kez büyük toprak kaybettiği antlaşma hangisidir?",a:["Karlofça","Zitvatorok","Bükreş","Paris"],c:0,e:"1699 Karlofça Antlaşması."},
+      {q:"Lale Devri'nde kurulan ilk Türk matbaasını kim açmıştır?",a:["İbrahim Müteferrika","Katip Çelebi","Evliya Çelebi","Mimar Sinan"],c:0,e:"Said Efendi ile birlikte açılmıştır."},
+      {q:"Tanzimat Fermanı hangi yılda ilan edilmiştir?",a:["1839","1856","1876","1908"],c:0,e:"Gülhane Hatt-ı Hümayunu (1839)."},
+      {q:"Fransız İhtilali'nin tüm dünyaya yaydığı en etkili fikir hangisidir?",a:["Milliyetçilik","Feodalizm","Skolastik düşünce","Merkantilizm"],c:0,e:"Çok uluslu imparatorlukları etkilemiştir."},
+      {q:"Osmanlı'da ilk anayasa (Kanun-i Esasi) ne zaman ilan edildi?",a:["1839","1856","1876","1921"],c:2,e:"I. Meşrutiyet ile 1876'da ilan edildi."}
+    ],
+    "Coğrafya":[
+      {q:"Bir ekosistemdeki canlı çeşitliliğine ne denir?",a:["Biyoçeşitlilik","Nüfus","İklim","Bitki örtüsü"],c:0,e:"Bitki, hayvan ve mikroorganizma çeşitliliğidir."},
+      {q:"Dünya'da biyoçeşitliliğin en fazla olduğu biyom hangisidir?",a:["Çöl","Tundra","Tropikal yağmur ormanları","Bozkır"],c:2,e:"Sıcak ve nemli ekvatoral kuşak."},
+      {q:"Türkiye'nin en önemli demir-çelik sanayi merkezlerinden biri hangisidir?",a:["İskenderun","Antalya","Muğla","Rize"],c:0,e:"İskenderun ve Karabük-Ereğli."},
+      {q:"Aşağıdakilerden hangisi yenilenebilir enerji kaynağıdır?",a:["Kömür","Petrol","Güneş enerjisi","Doğal gaz"],c:2,e:"Güneş, rüzgâr ve jeotermal yenilenebilirdir."},
+      {q:"Ülkeler arasındaki mal ve hizmet alışverişine ne denir?",a:["İç ticaret","Küresel ticaret","Turizm","Sanayi"],c:1,e:"Uluslararası dış ticaret."}
+    ],
+    "İngilizce":[
+      {q:"I wish I ___ taller.",a:["am","were","will be","have been"],c:1,e:"Wish cümlelerinde geçmiş yapı kullanılır."},
+      {q:"She said that she ___ tired.",a:["is","was","are","will"],c:1,e:"Reported speech (aktarım)."},
+      {q:"Which word means 'başarı'?",a:["Failure","Success","Effort","Skill"],c:1,e:"Success = Başarı."},
+      {q:"By next year, I ___ graduated.",a:["will have","am","have","did"],c:0,e:"Future Perfect Tense."},
+      {q:"The book ___ was written by him is famous.",a:["who","where","which","when"],c:2,e:"Nesneler için 'which' kullanılır."}
+    ],
+    "Din Kültürü":[
+      {q:"Ölümden sonra insanların yeniden dirileceği zamana ne denir?",a:["Berzah","Ba's","Mizan","Sırat"],c:1,e:"Ba's yeniden diriliş demektir."},
+      {q:"Kur'an'ı en iyi açıklayan ve uygulayan kişi kimdir?",a:["Hz. Muhammed","Filozoflar","Yazarlar","Tarihçiler"],c:0,e:"Peygamberimizin sünneti Kur'an'ın uygulamasıdır."},
+      {q:"İnsanların ahirette amellerinin tartıldığı manevi terazi nedir?",a:["Mizan","Mahşer","Kevser","Kıyamet"],c:0,e:"Mizan adalet terazisidir."},
+      {q:"Allah'ın varlığı ve birliği inancına ne ad verilir?",a:["Tevhid","Şirk","Nifak","Gıybet"],c:0,e:"Tevhid, İslam'ın temel inancıdır."},
+      {q:"Hz. Muhammed'in söz, fiil ve onaylarına ne denir?",a:["Sünnet","İcma","Kıyas","Ayet"],c:0,e:"Sünnet ve hadis."}
+    ]
+  },
+  "12": {
+    "Matematik":[
+      {q:"log₂(8) değeri kaçtır?",a:["2","3","4","8"],c:1,e:"2³ = 8 olduğundan sonuç 3'tür."},
+      {q:"f(x) = x³ fonksiyonunun türevi f'(x) nedir?",a:["3x²","x²","3x","x⁴/4"],c:0,e:"Üs başa iner, 1 azalır."},
+      {q:"∫ 2x dx integralinin sonucu nedir?",a:["x² + C","2x² + C","x + C","2 + C"],c:0,e:"x²'nin türevi 2x'tir."},
+      {q:"log₁₀(1000) kaçtır?",a:["1","2","3","10"],c:2,e:"10³ = 1000."},
+      {q:"Sabit bir sayının türevi kaçtır?",a:["1","0","Kendisi","-1"],c:1,e:"f(x) = c ise f'(x) = 0."}
+    ],
+    "Fizik":[
+      {q:"Merkezcil ivmenin yönü daima ne tarafa doğrudur?",a:["Dışa","Merkeze doğru","Teğet","Yukarı"],c:1,e:"Çemberin merkezine doğrudur."},
+      {q:"Işığın boşluktaki hızı yaklaşık kaç m/s'dir?",a:["3×10⁸","3×10⁶","10⁵","340"],c:0,e:"c ≈ 300.000 km/s."},
+      {q:"Basit sarkacın periyodu neye bağlıdır?",a:["Kütleye","İp uzunluğuna","Genliğe","Malzemeye"],c:1,e:"T = 2π√(L/g)."},
+      {q:"Fotoelektrik olayı kim açıklamıştır?",a:["Newton","Einstein","Tesla","Faraday"],c:1,e:"Einstein bu çalışmayla Nobel almıştır."},
+      {q:"Aşağıdakilerden hangisi elektromanyetik dalga değildir?",a:["X-ışınları","Radyo dalgaları","Ses dalgası","Görünür ışık"],c:2,e:"Ses mekanik bir dalgadır."}
+    ],
+    "Kimya":[
+      {q:"Elektrokimyasal pillerde yükseltgenmenin gerçekleştiği elektrot hangisidir?",a:["Katot","Anot","Tuz köprüsü","İletken tel"],c:1,e:"Anot'ta yükseltgenme, Katot'ta indirgenme olur."},
+      {q:"Organik bileşiklerin temel elementi hangisidir?",a:["Karbon","Azot","Kükürt","Sodyum"],c:0,e:"Karbon kimyası organik kimyadır."},
+      {q:"Alkanların genel formülü nedir?",a:["CₙH₂ₙ₊₂","CₙH₂ₙ","CₙH₂ₙ₋₂","CₙHₙ"],c:0,e:"Doymuş hidrokarbonlardır."},
+      {q:"Metan gazının kimyasal formülü nedir?",a:["CH₄","C₂H₆","C₂H₄","C₆H₆"],c:0,e:"En basit alkandır."},
+      {q:"Benzenin kimyasal formülü hangisidir?",a:["C₆H₆","C₆H₁₂","CH₃OH","CO₂"],c:0,e:"Aromatik bir hidrokarbondur."}
+    ],
+    "Biyoloji":[
+      {q:"DNA'dan mRNA sentezlenmesine ne ad verilir?",a:["Transkripsiyon","Translasyon","Replikasyon","Mutasyon"],c:0,e:"Yazılma (transkripsiyon) olayı."},
+      {q:"Fotosentezin gerçekleştiği organel hangisidir?",a:["Mitokondri","Kloroplast","Ribozom","Koful"],c:1,e:"Bitkilerde kloroplast."},
+      {q:"ATP molekülü hücrede ne amaçla kullanılır?",a:["Enerji kaynağı","Genetik aktarım","Su depolama","Sindirim"],c:0,e:"Adenozin trifosfat."},
+      {q:"Protein sentezinin başlatma kodonu hangisidir?",a:["AUG","UAA","UAG","UGA"],c:0,e:"Metiyonin amino asidini şifreler."},
+      {q:"Oksijenli solunumda en fazla ATP hangi evrede üretilir?",a:["Glikoliz","Krebs","ETS","Fermantasyon"],c:2,e:"Elektron Taşıma Sistemi (ETS)."}
+    ],
+    "Türk Dili ve Edebiyatı":[
+      {q:"İstiklal Marşı'nın şairi kimdir?",a:["Mehmet Akif Ersoy","Yahya Kemal","Ziya Gökalp","Nazım Hikmet"],c:0,e:"Millî şairimiz Mehmet Akif Ersoy."},
+      {q:"'Çalıkuşu' romanının yazarı kimdir?",a:["Reşat Nuri Güntekin","Yakup Kadri","Peyami Safa","Sait Faik"],c:0,e:"Cumhuriyet dönemi önemli eseridir."},
+      {q:"Beş Hececiler'in temel özelliği nedir?",a:["Hece ölçüsü ve sade dil","Aruz ölçüsü","Ağır Osmanlıca","Sadece tiyatro"],c:0,e:"Millî edebiyat anlayışını sürdürdüler."},
+      {q:"'Yaban' romanının yazarı kimdir?",a:["Yakup Kadri Karaosmanoğlu","Halide Edib","Tarık Buğra","Orhan Kemal"],c:0,e:"Kurtuluş Savaşı yıllarını anlatır."},
+      {q:"Modernist hikâye ve durum öykücülüğünün öncüsü kimdir?",a:["Sait Faik Abasıyanık","Ömer Seyfettin","Ziya Paşa","Ahmet Mithat"],c:0,e:"Çehov tarzı durum öykücülüğü."}
+    ],
+    "Tarih":[
+      {q:"TBMM hangi tarihte açılmıştır?",a:["19 Mayıs 1919","23 Nisan 1920","29 Ekim 1923","30 Ağustos 1922"],c:1,e:"Ulusal Egemenlik ve Çocuk Bayramı."},
+      {q:"Kurtuluş Savaşı'nı resmen sona erdiren uluslararası antlaşma hangisidir?",a:["Sevr","Mondros","Lozan","Mudanya"],c:2,e:"24 Temmuz 1923 Lozan Barış Antlaşması."},
+      {q:"Cumhuriyet hangi tarihte ilan edildi?",a:["23 Nisan 1920","29 Ekim 1923","1 Kasım 1922","3 Mart 1924"],c:1,e:"29 Ekim 1923."},
+      {q:"Atatürk'ün 'Bütün milletin çıkarı'nı esas alan ilkesi hangisidir?",a:["Halkçılık","Devletçilik","İnkılapçılık","Laiklik"],c:0,e:"Eşitlik ve toplumsal dayanışma."},
+      {q:"Tevhid-i Tedrisat Kanunu ile ne sağlanmıştır?",a:["Eğitim ve öğretimde birlik","Soyadı zorunluluğu","Harf inkılabı","Ölçü birimleri"],c:0,e:"Tüm okullar MEB'e bağlandı."}
+    ],
+    "Coğrafya":[
+      {q:"Çok nadir görülen ve büyük zarar verebilen doğa olaylarına ne denir?",a:["Ekstrem doğa olayları","Günlük hava","Mevsim","Erozyon"],c:0,e:"Şiddetli kasırga, tsunami, aşırı sıcaklık vb."},
+      {q:"GAP (Güneydoğu Anadolu Projesi) temel olarak hangi alanda gelişim sağlar?",a:["Sulama ve enerji","Kış turizmi","Balıkçılık","Ormancılık"],c:0,e:"Fırat ve Dicle sularının değerlendirilmesi."},
+      {q:"Aşağıdakilerden hangisi Türkiye'nin dış satımında (ihracat) önemli yer tutar?",a:["Otomotiv","Ham petrol","Doğal gaz","Kauçuk"],c:0,e:"Otomotiv ve tekstil önde gelen ihraç ürünleridir."},
+      {q:"Küresel iklim değişikliğinin temel nedeni nedir?",a:["Sera gazı artışı","Ay'ın hareketi","Depremler","Gelgit"],c:0,e:"Fosil yakıt tüketimi ve karbondioksit artışı."},
+      {q:"Türkiye'nin en büyük gölü hangisidir?",a:["Van Gölü","Tuz Gölü","Beyşehir Gölü","Eğirdir Gölü"],c:0,e:"Van Gölü."}
+    ],
+    "İngilizce":[
+      {q:"She apologized ___ being late.",a:["for","to","at","on"],c:0,e:"'apologize for' kalıbı."},
+      {q:"Not only did he study hard, ___ he also passed the exam.",a:["but","and","or","so"],c:0,e:"'Not only ... but also ...'"},
+      {q:"Human rights belong to ___.",a:["everyone","only adults","rich people","nobody"],c:0,e:"İnsan hakları herkes içindir."},
+      {q:"The film was so ___ that we fell asleep.",a:["boring","bored","bore","bores"],c:0,e:"Neden olan durum için '-ing'."},
+      {q:"I look forward to ___ from you.",a:["hearing","hear","heard","hears"],c:0,e:"'look forward to + V-ing'."}
+    ],
+    "Din Kültürü":[
+      {q:"İslam medeniyetinde eğitim veren yükseköğretim kurumlarına ne denir?",a:["Medrese","Kervansaray","Bedesten","Külliye"],c:0,e:"Medreseler bilim ve eğitim merkezleridir."},
+      {q:"Anadolu'nun İslamlaşmasında etkili olan gönül erlerinden biri kimdir?",a:["Yunus Emre","Aristo","Sokrates","Homer"],c:0,e:"Yunus Emre, Mevlana, Hacı Bektaş Veli."},
+      {q:"Allah'ın rızasını kazanmak için nefsi eğitme yoluna ne denir?",a:["Tasavvuf","Fıkıh","Tefsir","Coğrafya"],c:0,e:"Tasavvuf manevi olgunlaşma yoludur."},
+      {q:"İslam'da ilk vahiy hangi emirle başlamıştır?",a:["Oku! (İkra)","Yaz!","Git!","Dinle!"],c:0,e:"Alak suresinin ilk ayeti 'Oku!'."},
+      {q:"Bir toplumda farklı inançlara saygı gösterilmesine ne denir?",a:["Hoşgörü","Taassup","Önyargı","Çatışma"],c:0,e:"Hoşgörü (müsamaha)."}
+    ]
+  }
+};
+
+function today(){
+  const d = new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+const defaultData = {
+  students:[
+    {name:"Zeynep Yılmaz",number:"101",className:"9-A",branch:"Sayısal",email:"zeynep@okul.edu",phone:"0500 111 2233",created:today()},
+    {name:"Kerem Demir",number:"102",className:"10-A",branch:"Eşit Ağırlık",email:"kerem@okul.edu",phone:"0500 444 5566",created:today()}
+  ],
+  grades:[
+    {number:"101",name:"Zeynep Yılmaz",lesson:"Matematik",exam:"1. Yazılı",value:92},
+    {number:"101",name:"Zeynep Yılmaz",lesson:"Fizik",exam:"1. Yazılı",value:85},
+    {number:"102",name:"Kerem Demir",lesson:"Tarih",exam:"1. Yazılı",value:88}
+  ],
+  attendance:{},
+  homework:[
+    {id:"hw1",lesson:"Matematik",description:"Sayılar Testi (1-20)",className:"9-A",date:today(),details:"Deftere çözülecek."}
+  ],
+  submissions:{},
+  announcements:[
+    {id:"ann1",title:"Hoş Geldiniz!",text:"DersPusulam ve Okul Programı birleştirildi. 9-12. sınıflar için 180 soru hazır.",target:"all",date:today()}
+  ],
+  schedule:[
+    {id:"sch1",day:"Pazartesi",hour:"1. Ders",lesson:"Matematik",className:"9-A",teacher:"Ahmet Hoca"},
+    {id:"sch2",day:"Pazartesi",hour:"2. Ders",lesson:"Fizik",className:"9-A",teacher:"Elif Hoca"},
+    {id:"sch3",day:"Salı",hour:"1. Ders",lesson:"Tarih",className:"10-A",teacher:"Mehmet Hoca"}
+  ],
+  quizStats:{}
+};
+
+let data = JSON.parse(localStorage.getItem(KEY) || "null") || defaultData;
+let role = "", currentStudent = null;
+let selectedGrade = "9", currentSubject = "Matematik";
+let qIndex = 0, qScore = 0, qAnswered = false;
+let currentPdfUrl = null;
+let confirmCallback = null;
+
+function save(){ localStorage.setItem(KEY, JSON.stringify(data)); }
+function esc(v){ return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function toast(msg){
+  const t = $("toast"); t.textContent = msg; t.style.display = "block";
+  clearTimeout(window._toastT);
+  window._toastT = setTimeout(()=>t.style.display="none", 2600);
+}
+function askConfirm(msg, cb){
+  $("confirmMessage").textContent = msg;
+  $("confirmModal").style.display = "flex";
+  confirmCallback = cb;
+}
+function closeConfirm(ok){
+  $("confirmModal").style.display = "none";
+  if(ok && confirmCallback) confirmCallback();
+  confirmCallback = null;
+}
+function average(arr){
+  if(!arr.length) return 0;
+  return Math.round(arr.reduce((a,b)=>a+Number(b.value),0)/arr.length*10)/10;
+}
+function statKey(){ return role==="student" && currentStudent ? currentStudent.number : "teacher"; }
+function getStats(){ return data.quizStats[statKey()] || {total:0, correct:0}; }
+
+function changeRole(){
+  const isStu = $("role").value==="student";
+  $("teacherLogin").classList.toggle("hidden", isStu);
+  $("studentLogin").classList.toggle("hidden", !isStu);
+}
+function quickLogin(r){
+  $("role").value = r; changeRole();
+  if(r==="teacher") $("password").value = "1234";
+  else $("studentNo").value = "101";
+  login();
+}
+function login(){
+  if($("role").value==="teacher"){
+    if($("password").value!=="1234"){ toast("Öğretmen şifresi yanlış!"); return; }
+    role = "teacher"; currentStudent = null;
+    $("userName").textContent = "Öğretmen"; $("userAvatar").textContent = "Ö";
+  } else {
+    const no = $("studentNo").value.trim();
+    const s = data.students.find(x=>x.number===no);
+    if(!s){ toast("Öğrenci numarası bulunamadı!"); return; }
+    role = "student"; currentStudent = s;
+    const gMatch = s.className.match(/^(9|10|11|12)/);
+    if(gMatch) selectedGrade = gMatch[1];
+    $("userName").textContent = s.name; $("userAvatar").textContent = s.name[0].toUpperCase();
+  }
+  $("login").style.display = "none"; $("app").style.display = "block";
+  buildMenu(); refresh();
+  showPage(role==="teacher"?"dashboard":"myPanel");
+}
+function logout(){
+  role = ""; currentStudent = null;
+  $("app").style.display = "none"; $("login").style.display = "flex";
+  $("password").value = ""; $("studentNo").value = "";
+}
+
+const teacherMenu = [
+  ["dashboard","▦ Genel Bakış","YÖNETİM"],
+  ["students","👨‍🎓 Öğrenciler","YÖNETİM"],
+  ["profiles","◉ Öğrenci Profilleri","YÖNETİM"],
+  ["attendance","☑ Yoklama Sistemi","YÖNETİM"],
+  ["grades","★ Notlar ve Karne","YÖNETİM"],
+  ["homework","▤ Ödevler","YÖNETİM"],
+  ["announcements","📢 Duyurular","OKUL"],
+  ["timetable","▦ Ders Programı","OKUL"],
+  ["lessons","📚 Dersler & Testler","EĞİTİM"],
+  ["pdf","📖 PDF Kitaplık","EĞİTİM"],
+  ["ai","🤖 AI Öğretmen","EĞİTİM"],
+  ["progress","📊 İlerlemem","EĞİTİM"]
+];
+const studentMenu = [
+  ["myPanel","▦ Öğrenci Panelim","ÖĞRENCİ"],
+  ["lessons","📚 Dersler & Testler","EĞİTİM"],
+  ["pdf","📖 PDF Kitaplık","EĞİTİM"],
+  ["ai","🤖 AI Öğretmen","EĞİTİM"],
+  ["progress","📊 İlerlemem","EĞİTİM"]
+];
+
+function buildMenu(){
+  const items = role==="teacher" ? teacherMenu : studentMenu;
+  const menu = $("menu"); menu.innerHTML = "";
+  let last = "";
+  items.forEach(([id, label, grp])=>{
+    if(grp!==last){
+      const t = document.createElement("div"); t.className="nav-title"; t.textContent=grp;
+      menu.appendChild(t); last = grp;
+    }
+    const b = document.createElement("button");
+    b.type="button"; b.textContent=label; b.dataset.page=id;
+    b.onclick = ()=>showPage(id);
+    menu.appendChild(b);
+  });
+}
+
+function showPage(id){
+  if(!role) return;
+  const allowed = (role==="teacher"?teacherMenu:studentMenu).map(x=>x[0]).concat(["units","quiz"]);
+  const target = allowed.includes(id) ? id : (role==="teacher"?"dashboard":"myPanel");
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  $(target).classList.add("active");
+  document.querySelectorAll("#menu button").forEach(b=>b.classList.toggle("active", b.dataset.page===target));
+  if(target==="lessons") renderLessons();
+  if(target==="progress") updateProgressUI();
+}
+
+function classes(){ return [...new Set(data.students.map(s=>s.className))].sort(); }
+function fillSelect(id, items, placeholder="Seçiniz"){
+  const el = $(id); if(!el) return;
+  const old = el.value;
+  el.innerHTML = `<option value="">${placeholder}</option>`;
+  items.forEach(x=>{ const o=document.createElement("option"); o.value=x.value; o.textContent=x.label; el.appendChild(o); });
+  if(items.some(x=>x.value===old)) el.value = old;
+}
+
+function addStudent(){
+  const name=$("sName").value.trim(), number=$("sNumber").value.trim(), cls=$("sClass").value.trim();
+  if(!name||!number||!cls){ toast("Zorunlu alanları doldur!"); return; }
+  if(data.students.some(s=>s.number===number)){ toast("Bu numara zaten kayıtlı!"); return; }
+  data.students.push({name,number,className:cls,branch:$("sBranch").value.trim(),email:$("sEmail").value.trim(),phone:$("sPhone").value.trim(),created:today()});
+  ["sName","sNumber","sClass","sBranch","sEmail","sPhone"].forEach(x=>$(x).value="");
+  save(); refresh(); toast("Öğrenci eklendi!");
+}
+function deleteStudent(number){
+  askConfirm("Bu öğrenciyi ve tüm ilişkili kayıtlarını silmek istediğine emin misin?", ()=>{
+    data.students = data.students.filter(s=>s.number!==number);
+    data.grades = data.grades.filter(g=>g.number!==number);
+    Object.keys(data.attendance).forEach(k=>{ if(k.endsWith("_"+number)) delete data.attendance[k]; });
+    Object.keys(data.submissions).forEach(hid=>{ data.submissions[hid] = data.submissions[hid].filter(n=>n!==number); });
+    delete data.quizStats[number];
+    save(); refresh(); toast("Öğrenci ve tüm kayıtları silindi.");
+  });
+}
+function editStudent(number){
+  const s = data.students.find(x=>x.number===number); if(!s) return;
+  const name = prompt("Ad Soyad:", s.name); if(name===null) return;
+  const cls = prompt("Sınıf:", s.className); if(cls===null) return;
+  const branch = prompt("Bölüm:", s.branch||""); if(branch===null) return;
+  if(!name.trim()||!cls.trim()){ toast("Bilgiler boş olamaz!"); return; }
+  s.name=name.trim(); s.className=cls.trim(); s.branch=branch.trim();
+  data.grades.filter(g=>g.number===number).forEach(g=>g.name=s.name);
+  save(); refresh(); toast("Bilgiler güncellendi.");
+}
+function renderStudents(){
+  const q = ($("studentSearch").value||"").toLocaleLowerCase("tr");
+  const flt = $("studentFilter").value;
+  const list = data.students.filter(s=>(s.name.toLocaleLowerCase("tr").includes(q)||s.number.toLowerCase().includes(q))&&(!flt||s.className===flt));
+  $("studentTable").innerHTML = list.map(s=>`
+    <tr><td>${esc(s.number)}</td><td>${esc(s.name)}</td><td>${esc(s.className)}</td><td>${esc(s.branch)}</td>
+    <td><div class="actions">
+      <button class="btn btn-light" onclick="openProfile('${esc(s.number)}')">Profil</button>
+      <button class="btn btn-purple" onclick="editStudent('${esc(s.number)}')">Düzenle</button>
+      <button class="btn btn-red" onclick="deleteStudent('${esc(s.number)}')">Sil</button>
+    </div></td></tr>`).join("") || '<tr><td colspan="5" class="empty">Öğrenci bulunamadı.</td></tr>';
+}
+function openProfile(number){ $("profileSelect").value=number; showPage("profiles"); showProfile(); }
+function showProfile(){
+  const s = data.students.find(x=>x.number===$("profileSelect").value);
+  if(!s){ $("profileDetails").innerHTML=""; return; }
+  const gs = data.grades.filter(g=>g.number===s.number), avg = average(gs);
+  const abs = Object.entries(data.attendance).filter(([k,v])=>k.endsWith("_"+s.number)&&v==="Gelmedi").length;
+  const st = data.quizStats[s.number] || {total:0, correct:0};
+  const pct = st.total ? Math.round(st.correct/st.total*100) : 0;
+  $("profileDetails").innerHTML = `
+    <div class="profile-head" style="margin-top:16px">
+      <div class="profile-avatar">${esc(s.name[0].toUpperCase())}</div>
+      <div><h2 style="margin:0">${esc(s.name)}</h2><p style="margin:4px 0 0;color:var(--muted)">${esc(s.className)} • No: ${esc(s.number)}</p></div>
+    </div>
+    <div class="grid3">
+      <div class="card"><small>Not Ortalaması</small><strong>${avg}</strong></div>
+      <div class="card"><small>Devamsızlık</small><strong>${abs}</strong></div>
+      <div class="card"><small>Quiz Başarısı</small><strong>%${pct} (${st.correct}/${st.total})</strong></div>
+    </div>
+    <p style="font-size:13px"><b>E-posta:</b> ${esc(s.email||"-")} &nbsp; | &nbsp; <b>Telefon:</b> ${esc(s.phone||"-")}</p>
+    <h3>Notları</h3>
+    ${gs.map(g=>`<div class="list-item">${esc(g.lesson)} - ${esc(g.exam)} <b>${g.value}</b></div>`).join("") || '<div class="empty">Not bulunamadı.</div>'}`;
+}
+
+function addGrade(){
+  const number=$("gradeStudent").value, s=data.students.find(x=>x.number===number);
+  const lesson=$("gradeLesson").value.trim(), raw=$("gradeValue").value, value=Number(raw);
+  if(!s||!lesson||raw===""||value<0||value>100){ toast("Not bilgilerini kontrol et!"); return; }
+  data.grades.push({number,name:s.name,lesson,exam:$("gradeExam").value,value});
+  $("gradeLesson").value=""; $("gradeValue").value="";
+  save(); refresh(); toast("Not kaydedildi!");
+}
+function deleteGrade(i){
+  askConfirm("Bu notu silmek istiyor musun?", ()=>{ data.grades.splice(i,1); save(); refresh(); toast("Not silindi."); });
+}
+function showReport(){
+  const number=$("reportStudent").value, s=data.students.find(x=>x.number===number);
+  if(!s){ toast("Öğrenci seç!"); return; }
+  const gs=data.grades.filter(g=>g.number===number), avg=average(gs);
+  const abs=Object.entries(data.attendance).filter(([k,v])=>k.endsWith("_"+number)&&v==="Gelmedi").length;
+  $("reportPreview").innerHTML = `
+    <div class="notice"><h2>DERSPUSULAM - ÖĞRENCİ KARNESİ</h2>
+    <p>Ad Soyad: <b>${esc(s.name)}</b> | No: ${esc(s.number)} | Sınıf: ${esc(s.className)}</p><hr>
+    ${gs.map(g=>`<p>${esc(g.lesson)} - ${esc(g.exam)}: <b>${g.value}</b></p>`).join("") || "Not girilmedi."}
+    <h3>Genel Ortalama: ${avg} / 100</h3><p>Devamsızlık: ${abs} gün</p></div>`;
+}
+function printReport(){
+  if(!$("reportPreview").innerHTML) showReport();
+  if(!$("reportPreview").innerHTML) return;
+  $("printContent").innerHTML = $("reportPreview").innerHTML;
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  $("reportPrint").classList.add("active");
+  window.print();
+  $("reportPrint").classList.remove("active");
+  $("grades").classList.add("active");
+}
+
+function loadAttendance(){
+  const date=$("attendanceDate").value, cls=$("attendanceClass").value;
+  if(!date||!cls){ toast("Tarih ve sınıf seç!"); return; }
+  $("attendanceList").innerHTML = data.students.filter(s=>s.className===cls).map(s=>{
+    const key=date+"_"+s.number, val=data.attendance[key]||"Geldi";
+    return `<div class="list-item"><div><b>${esc(s.name)}</b><small>No: ${esc(s.number)}</small></div>
+      <select onchange="setAttendance('${esc(key)}',this.value)" style="width:130px;margin:0">
+      ${["Geldi","Gelmedi","İzinli"].map(v=>`<option ${v===val?"selected":""}>${v}</option>`).join("")}</select></div>`;
+  }).join("") || '<div class="empty">Bu sınıfta öğrenci yok.</div>';
+}
+function setAttendance(key,val){ data.attendance[key]=val; save(); updateDashboard(); renderHistory(); toast("Yoklama kaydedildi!"); }
+function renderHistory(){
+  const date=$("historyDate").value, cls=$("historyClass").value;
+  const entries = Object.entries(data.attendance).filter(([key])=>{
+    const [d,...rest]=key.split("_"), no=rest.join("_"), s=data.students.find(x=>x.number===no);
+    return s && (!date||date===d) && (!cls||s.className===cls);
+  });
+  $("historyTable").innerHTML = entries.map(([key,v])=>{
+    const [d,...rest]=key.split("_"), no=rest.join("_"), s=data.students.find(x=>x.number===no);
+    return `<tr><td>${d}</td><td>${esc(s.name)}</td><td>${esc(s.className)}</td><td>${esc(v)}</td></tr>`;
+  }).join("") || '<tr><td colspan="4" class="empty">Kayıt bulunamadı.</td></tr>';
+}
+
+function addHomework(){
+  const lesson=$("hwLesson").value.trim(), desc=$("hwDescription").value.trim(), cls=$("hwClass").value, date=$("hwDate").value;
+  if(!lesson||!desc||!cls||!date){ toast("Ödev bilgilerini doldur!"); return; }
+  data.homework.push({id:String(Date.now()),lesson,description:desc,className:cls,date,details:$("hwDetails").value.trim()});
+  ["hwLesson","hwDescription","hwDate","hwDetails"].forEach(x=>$(x).value="");
+  save(); refresh(); toast("Ödev oluşturuldu!");
+}
+function deleteHomework(id){
+  askConfirm("Bu ödevi silmek istiyor musun?", ()=>{ data.homework=data.homework.filter(h=>h.id!==id); delete data.submissions[id]; save(); refresh(); });
+}
+function toggleSubmission(id, number){
+  if(!data.submissions[id]) data.submissions[id]=[];
+  if(data.submissions[id].includes(number)) data.submissions[id]=data.submissions[id].filter(x=>x!==number);
+  else data.submissions[id].push(number);
+  save(); refresh();
+}
+function renderHomework(){
+  $("homeworkList").innerHTML = data.homework.map(h=>{
+    const done=data.submissions[h.id]||[], total=data.students.filter(s=>s.className===h.className).length;
+    return `<div class="list-item"><div><b>${esc(h.description)}</b>
+      <small>${esc(h.lesson)} • ${esc(h.className)} • Son tarih: ${esc(h.date)}</small>
+      <small>${esc(h.details||"Açıklama yok")} • Teslim: ${done.length}/${total}</small></div>
+      <button class="btn btn-red" onclick="deleteHomework('${h.id}')">Sil</button></div>`;
+  }).join("") || '<div class="empty">Henüz ödev yok.</div>';
+}
+
+function addAnnouncement(){
+  const title=$("annTitle").value.trim(), text=$("annText").value.trim();
+  if(!title||!text){ toast("Duyuru bilgileri gerekli!"); return; }
+  data.announcements.unshift({id:String(Date.now()),title,text,target:$("annTarget").value,date:today()});
+  $("annTitle").value=""; $("annText").value="";
+  save(); refresh(); toast("Duyuru yayınlandı!");
+}
+function deleteAnnouncement(id){ data.announcements=data.announcements.filter(a=>a.id!==id); save(); refresh(); }
+function renderAnnouncements(){
+  $("announcementList").innerHTML = data.announcements.map(a=>`
+    <div class="list-item"><div><b>${esc(a.title)}</b>
+    <small>${esc(a.date)} • ${a.target==="all"?"Tüm okul":a.target==="student"?"Öğrenciler":"Öğretmenler"}</small>
+    <p style="margin:6px 0 0;font-size:13px">${esc(a.text)}</p></div>
+    <button class="btn btn-red" onclick="deleteAnnouncement('${a.id}')">Sil</button></div>`).join("") || '<div class="empty">Henüz duyuru yok.</div>';
+}
+
+function addSchedule(){
+  const lesson=$("schLesson").value.trim(), cls=$("schClass").value.trim();
+  if(!lesson||!cls){ toast("Ders ve sınıf gerekli!"); return; }
+  data.schedule.push({id:String(Date.now()),day:$("schDay").value,hour:$("schHour").value,lesson,className:cls,teacher:$("schTeacher").value.trim()});
+  ["schLesson","schClass","schTeacher"].forEach(x=>$(x).value="");
+  save(); refresh(); toast("Ders eklendi!");
+}
+function deleteSchedule(id){ data.schedule=data.schedule.filter(x=>x.id!==id); save(); refresh(); }
+function renderSchedule(targetClass=null, targetId="scheduleGrid"){
+  const el = $(targetId); if(!el) return;
+  el.innerHTML = days.map(day=>`
+    <div class="day"><h4>${day}</h4>
+    ${data.schedule.filter(x=>x.day===day&&(!targetClass||x.className===targetClass))
+      .sort((a,b)=>hours.indexOf(a.hour)-hours.indexOf(b.hour))
+      .map(x=>`<div class="lesson"><b>${esc(x.hour)}</b><div>${esc(x.lesson)}</div>
+      <small>${esc(x.className)} • ${esc(x.teacher||"-")}</small>
+      ${role==="teacher"?`<button class="btn-red" onclick="deleteSchedule('${x.id}')">Sil</button>`:""}</div>`).join("") || '<small style="color:var(--muted)">Boş</small>'}
+    </div>`).join("");
+}
+
+function updateDashboard(){
+  $("studentCount").textContent = data.students.length;
+  $("classCount").textContent = classes().length;
+  $("homeworkCount").textContent = data.homework.length;
+  $("announcementCount").textContent = data.announcements.length;
+  const vals = data.students.map(s=>data.attendance[today()+"_"+s.number]||"");
+  $("presentCount").textContent = vals.filter(x=>x==="Geldi").length;
+  $("absentCount").textContent = vals.filter(x=>x==="Gelmedi").length;
+  $("excusedCount").textContent = vals.filter(x=>x==="İzinli").length;
+  const avg = average(data.grades);
+  $("generalAverage").textContent = avg;
+  $("averageBar").style.width = Math.min(avg,100)+"%";
+  $("recentStudents").innerHTML = data.students.slice(-5).reverse().map(s=>`<div class="list-item"><b>${esc(s.name)}</b><small>${esc(s.className)} • ${esc(s.number)}</small></div>`).join("") || '<div class="empty">Öğrenci yok.</div>';
+  $("recentAnnouncements").innerHTML = data.announcements.slice(0,4).map(a=>`<div class="list-item"><b>${esc(a.title)}</b><small>${esc(a.date)}</small></div>`).join("") || '<div class="empty">Duyuru yok.</div>';
+}
+
+function showStudentPanel(){
+  const s = currentStudent; if(!s) return;
+  const gs = data.grades.filter(g=>g.number===s.number);
+  const hw = data.homework.filter(h=>h.className===s.className);
+  const done = hw.filter(h=>(data.submissions[h.id]||[]).includes(s.number)).length;
+  const abs = Object.entries(data.attendance).filter(([k,v])=>k.endsWith("_"+s.number)&&v==="Gelmedi").length;
+  const exc = Object.entries(data.attendance).filter(([k,v])=>k.endsWith("_"+s.number)&&v==="İzinli").length;
+  $("myWelcome").textContent = "Hoş geldin, " + s.name.split(" ")[0] + "!";
+  $("myName").textContent = s.name; $("myAvatar").textContent = s.name[0].toUpperCase();
+  $("myInfo").textContent = `No: ${s.number} • Sınıf: ${s.className}`;
+  $("myAverage").textContent = average(gs); $("myAbsences").textContent = abs;
+  $("myHomeworkCount").textContent = hw.length; $("myDone").textContent = done;
+  $("myGrades").innerHTML = gs.map(g=>`<tr><td>${esc(g.lesson)}</td><td>${esc(g.exam)}</td><td><b>${g.value}</b></td></tr>`).join("") || '<tr><td colspan="3" class="empty">Not girilmedi.</td></tr>';
+  $("myHomework").innerHTML = hw.map(h=>{
+    const ok = (data.submissions[h.id]||[]).includes(s.number);
+    return `<div class="list-item"><div><b>${esc(h.description)}</b><small>${esc(h.lesson)} • Son: ${esc(h.date)}</small></div>
+      <button class="btn ${ok?"btn-light":"btn-green"}" onclick="toggleSubmission('${h.id}','${s.number}')">${ok?"GERİ AL":"TESLİM ETTİM"}</button></div>`;
+  }).join("") || '<div class="empty">Ödev bulunmuyor.</div>';
+  $("myAnnouncements").innerHTML = data.announcements.filter(a=>a.target==="all"||a.target==="student")
+    .map(a=>`<div class="notice"><b>${esc(a.title)}</b><p style="margin:4px 0">${esc(a.text)}</p><small>${esc(a.date)}</small></div>`).join("") || '<div class="empty">Duyuru yok.</div>';
+  $("myAttendance").textContent = `Gelmedi: ${abs} gün • İzinli: ${exc} gün`;
+  renderSchedule(s.className, "mySchedule");
+}
+
+function renderLessons(){
+  $("gradeTabs").innerHTML = gradesList.map(g=>`
+    <button class="grade-tab ${g===selectedGrade?"active":""}" onclick="selectGrade('${g}')">${g}. Sınıf</button>`).join("");
+  const subjs = curriculum[selectedGrade];
+  $("lessonGrid").innerHTML = Object.keys(subjs).map(name=>{
+    const qCount = (questionBank[selectedGrade][name]||[]).length;
+    return `<div class="card">
+      <h3 style="margin:0 0 6px;color:var(--navy)">📘 ${esc(name)}</h3>
+      <small>${subjs[name].length} ünite • ${qCount} soru</small>
+      <div class="actions" style="margin-top:12px">
+        <button class="btn btn-light" onclick="openSubject('${selectedGrade}','${esc(name)}')">Üniteler</button>
+        <button class="btn" onclick="startQuiz('${selectedGrade}','${esc(name)}')">Test Çöz</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+function selectGrade(g){ selectedGrade = g; renderLessons(); }
+
+function openSubject(g, name){
+  selectedGrade = g; currentSubject = name;
+  $("lessonTitle").textContent = `${g}. Sınıf ${name}`;
+  $("unitSubtitle").textContent = "Ünite başlıkları ve konu testi";
+  $("unitGrid").innerHTML = curriculum[g][name].map((u,i)=>`
+    <div class="card">
+      <h3 style="margin:0 0 6px">${i+1}. ${esc(u)}</h3>
+      <small>Konu tekrarı ve 5 soruluk test</small>
+      <button class="btn full" style="margin-top:12px" onclick="startQuiz('${g}','${esc(name)}')">Test Çöz</button>
+    </div>`).join("");
+  showPage("units");
+}
+
+function startQuiz(g, subject){
+  selectedGrade = g; currentSubject = subject;
+  qIndex = 0; qScore = 0; qAnswered = false;
+  $("nextBtn").classList.remove("hidden");
+  $("retryBtn").classList.add("hidden");
+  $("backLessonsBtn").classList.add("hidden");
+  showPage("quiz");
+  loadQuestion();
+}
+
+function loadQuestion(){
+  const qs = questionBank[selectedGrade][currentSubject] || [];
+  if(!qs.length){ $("question").textContent="Bu ders için soru bulunamadı."; return; }
+  qAnswered = false;
+  const q = qs[qIndex];
+  $("quizTitle").textContent = `${selectedGrade}. Sınıf ${currentSubject} Testi`;
+  $("quizSub").textContent = "Doğru şıkkı seçerek ilerle.";
+  $("quizCounter").textContent = `Soru ${qIndex+1} / ${qs.length}`;
+  $("quizScoreText").textContent = `Doğru: ${qScore}`;
+  $("question").textContent = `${qIndex+1}. ${q.q}`;
+  $("feedback").textContent = "";
+  $("nextBtn").disabled = true;
+  $("nextBtn").textContent = qIndex < qs.length-1 ? "Sonraki Soru →" : "Sonucu Gör";
+  const box = $("answers"); box.innerHTML = "";
+  q.a.forEach((opt, i)=>{
+    const b = document.createElement("button");
+    b.className = "option";
+    b.textContent = `${String.fromCharCode(65+i)}) ${opt}`;
+    b.onclick = ()=>answerQuestion(i);
+    box.appendChild(b);
+  });
+}
+
+function answerQuestion(i){
+  if(qAnswered) return;
+  qAnswered = true;
+  const qs = questionBank[selectedGrade][currentSubject];
+  const q = qs[qIndex];
+  const key = statKey();
+  if(!data.quizStats[key]) data.quizStats[key] = {total:0, correct:0};
+  data.quizStats[key].total++;
+
+  document.querySelectorAll("#answers .option").forEach((b, j)=>{
+    b.disabled = true;
+    if(j===q.c) b.classList.add("correct");
+    if(j===i && i!==q.c) b.classList.add("wrong");
+  });
+
+  if(i===q.c){
+    qScore++; data.quizStats[key].correct++;
+    $("feedback").style.color = "var(--green)";
+    $("feedback").textContent = "Doğru! " + q.e;
+  } else {
+    $("feedback").style.color = "var(--red)";
+    $("feedback").textContent = "Yanlış. " + q.e;
+  }
+  save();
+  $("quizScoreText").textContent = `Doğru: ${qScore}`;
+  $("nextBtn").disabled = false;
+}
+
+function nextQuestion(){
+  if(!qAnswered) return;
+  const qs = questionBank[selectedGrade][currentSubject];
+  if(qIndex < qs.length-1){
+    qIndex++; loadQuestion();
+  } else {
+    const pct = Math.round(qScore/qs.length*100);
+    $("question").textContent = `Test Tamamlandı! Sonucun: ${qScore} / ${qs.length}`;
+    $("answers").innerHTML = "";
+    $("feedback").style.color = "var(--navy)";
+    $("feedback").textContent = `Başarı oranın: %${pct}`;
+    $("nextBtn").classList.add("hidden");
+    $("retryBtn").classList.remove("hidden");
+    $("backLessonsBtn").classList.remove("hidden");
+  }
+}
+
+function updateProgressUI(){
+  const st = getStats();
+  const wrong = st.total - st.correct;
+  const pct = st.total ? Math.round(st.correct/st.total*100) : 0;
+  $("progTotal").textContent = st.total;
+  $("progCorrect").textContent = st.correct;
+  $("progWrong").textContent = wrong;
+  $("progPercent").textContent = pct+"%";
+  $("progBar").style.width = pct+"%";
+}
+function resetQuizProgress(){
+  askConfirm("Quiz ilerlemeni sıfırlamak istiyor musun?", ()=>{
+    data.quizStats[statKey()] = {total:0, correct:0};
+    save(); updateProgressUI(); toast("İlerleme sıfırlandı.");
+  });
+}
+
+$("pdfFile").addEventListener("change", e=>{
+  const file = e.target.files[0];
+  if(!file) return;
+  if(file.type!=="application/pdf"){ toast("Lütfen geçerli bir PDF dosyası seç."); return; }
+  if(currentPdfUrl) URL.revokeObjectURL(currentPdfUrl);
+  currentPdfUrl = URL.createObjectURL(file);
+  $("fileName").textContent = file.name;
+  $("viewer").src = currentPdfUrl;
+});
+
+function exportCSV(name, rows){
+  const csv = "\ufeff"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")).join("\n");
+  const blob = new Blob([csv],{type:"text/csv;charset=utf-8"});
+  const url = URL.createObjectURL(blob), a = document.createElement("a");
+  a.href=url; a.download=name; a.click(); URL.revokeObjectURL(url);
+}
+function exportStudents(){
+  exportCSV("derspusulam-ogrenciler.csv",[["Numara","Ad Soyad","Sınıf","Bölüm","E-posta","Telefon"],...data.students.map(s=>[s.number,s.name,s.className,s.branch,s.email,s.phone])]);
+}
+function exportGrades(){
+  exportCSV("derspusulam-notlar.csv",[["Numara","Ad Soyad","Ders","Sınav","Not"],...data.grades.map(g=>[g.number,g.name,g.lesson,g.exam,g.value])]);
+}
+
+function exportBackupJSON(){
+  const payload = {
+    app: "DersPusulam",
+    version: "v3",
+    exportedAt: new Date().toISOString(),
+    data: data
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {type:"application/json;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "derspusulam-yedek-" + today() + ".json";
+  a.click();
+  URL.revokeObjectURL(url);
+  toast("JSON yedeği indirildi.");
+}
+
+function importBackupJSON(e){
+  const file = e.target.files && e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try{
+      const parsed = JSON.parse(reader.result);
+      const imported = parsed && parsed.data ? parsed.data : parsed;
+      if(!imported || !Array.isArray(imported.students) || !Array.isArray(imported.grades)){
+        toast("Geçersiz yedek dosyası!");
+        return;
+      }
+      data = {
+        students: imported.students || [],
+        grades: imported.grades || [],
+        attendance: imported.attendance && typeof imported.attendance === "object" ? imported.attendance : {},
+        homework: Array.isArray(imported.homework) ? imported.homework : [],
+        submissions: imported.submissions && typeof imported.submissions === "object" ? imported.submissions : {},
+        announcements: Array.isArray(imported.announcements) ? imported.announcements : [],
+        schedule: Array.isArray(imported.schedule) ? imported.schedule : [],
+        quizStats: imported.quizStats && typeof imported.quizStats === "object" ? imported.quizStats : {}
+      };
+      if(role === "student" && currentStudent){
+        const updatedStu = data.students.find(s => s.number === currentStudent.number);
+        if(updatedStu){
+          currentStudent = updatedStu;
+          $("userName").textContent = currentStudent.name;
+          $("userAvatar").textContent = currentStudent.name[0].toUpperCase();
+        } else {
+          toast("Hesabınız yedekte bulunamadı, çıkış yapılıyor.");
+          e.target.value = "";
+          logout();
+          return;
+        }
+      }
+      save();
+      refresh();
+      if($("progress").classList.contains("active")) updateProgressUI();
+      toast("Yedek başarıyla geri yüklendi!");
+    } catch(err){
+      toast("JSON dosyası okunamadı!");
+    } finally {
+      e.target.value = "";
+    }
+  };
+  reader.readAsText(file, "utf-8");
+}
+
+function refresh(){
+  updateDashboard();
+  const clsOpts = classes().map(c=>({value:c,label:c}));
+  fillSelect("studentFilter", clsOpts, "Bütün sınıflar");
+  fillSelect("historyClass", clsOpts, "Bütün sınıflar");
+  fillSelect("attendanceClass", clsOpts, "Sınıf seç");
+  fillSelect("hwClass", clsOpts, "Sınıf seç");
+  fillSelect("scheduleFilter", clsOpts, "Bütün sınıflar");
+  const stuOpts = data.students.map(s=>({value:s.number,label:s.name+" - "+s.number}));
+  fillSelect("profileSelect", stuOpts); fillSelect("gradeStudent", stuOpts); fillSelect("reportStudent", stuOpts);
+  renderStudents(); renderHistory(); renderHomework(); renderAnnouncements();
+  renderSchedule($("scheduleFilter").value || null, "scheduleGrid");
+  $("gradeTable").innerHTML = data.grades.map((g,i)=>`
+    <tr><td>${esc(g.name)}</td><td>${esc(g.lesson)}</td><td>${esc(g.exam)}</td><td><b>${g.value}</b></td>
+    <td><button class="btn btn-red" onclick="deleteGrade(${i})">Sil</button></td></tr>`).join("") || '<tr><td colspan="5" class="empty">Not bulunamadı.</td></tr>';
+  if(role==="student") showStudentPanel();
+}
+
+$("attendanceDate").value = today();
+$("hwDate").min = today();
+refresh();
+</script>
+</body>
+</html>
+```[cite: 4]
+
+Bu kodun tamamını tek bir `index.html` dosyasına kaydedip açabilirsin[cite: 4]. İstersen bu dosyada değiştirmek veya çıkarmak istediğin bir bölüm var mı?
